@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15171c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="会議室">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com; manifest-src 'self'; worker-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="referrer" content="no-referrer">
+<title>★teamなにSUNO 会議室</title>
+<style>
+:root{--bg:#15171c;--panel:#1e2129;--line:#343946;--ink:#f1efe9;--sub:#a9adb8;--accent:#f2b84b;--bad:#ff8f7d;--ok:#7fd1a0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "BIZ UDPGothic","Yu Gothic UI","Meiryo","Hiragino Sans",sans-serif}
+main{max-width:1440px;margin:0 auto;padding:22px 18px 40px}
+h1{font-size:23px;margin:0}
+h1 small{font-size:14px;font-weight:400;color:var(--sub)}
+h2{font-size:18px;margin:0 0 6px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:#2a2e39;border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--sub)}
+button:disabled{opacity:.45;cursor:default}
+button.main{background:var(--accent);border-color:var(--accent);color:#231a05;font-weight:700}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input[type=text],input[type=password],textarea,select{width:100%;background:#12141a;border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+textarea{resize:vertical;min-height:84px}
+label.f{display:block;margin:12px 0 4px;color:var(--sub);font-size:15px}
+label.c{display:flex;gap:9px;align-items:flex-start;margin:10px 0}
+label.c input{width:19px;height:19px;margin-top:5px;flex:none}
+a{color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.note{color:var(--sub);font-size:15px;margin:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.members{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.m{padding:16px 8px 12px;text-align:center;background:var(--panel);border-radius:14px;border:2px solid var(--line)}
+.m[aria-pressed=true]{border-color:var(--c)}
+.m .av{width:68px;height:68px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:27px;font-weight:700;background:var(--c);color:#15171c;box-shadow:0 0 0 calc(var(--lv,0)*16px) color-mix(in srgb,var(--c) 35%,transparent)}
+.m b{display:block;font-size:19px}
+.m small{color:var(--sub);display:block;line-height:1.4}
+#status{min-height:30px;margin:0 0 10px;font-weight:700}
+#status.bad{color:var(--bad)}#status.ok{color:var(--ok)}
+#meter{height:6px;background:#12141a;border-radius:3px;overflow:hidden;margin:12px 0 0}
+#meter i{display:block;height:100%;width:0;background:var(--ok)}
+#log{height:min(44vh,430px);overflow:auto;padding:14px 18px}
+.e{margin:0 0 12px;padding-left:12px;border-left:4px solid var(--c)}
+.e b{font-size:14px;color:var(--c);display:block}
+.e p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#logs{padding:12px 18px 16px;border-bottom:1px solid var(--line)}
+#logs table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+#logs th{text-align:left;color:var(--sub);font-weight:400}
+#logs th,#logs td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+#logs td:first-child{white-space:nowrap}
+#logs button{white-space:nowrap}
+.e time{font-weight:400;color:var(--sub);margin-left:8px}
+#cols{display:grid;grid-template-columns:minmax(0,1fr) clamp(442px,46.8vw,598px);gap:18px;align-items:start}
+#song{position:sticky;top:14px;margin:0;padding:12px 14px;font-size:13px;line-height:1.5}
+#song h2{font-size:15px}#song button{padding:5px 10px;font-size:13px}#song label.c,#song .note{font-size:12px}#song label.f{font-size:12px;margin:6px 0 2px}
+#song input[type=text],#song textarea{padding:6px 8px}
+#song textarea{min-height:0;line-height:1.45;font-size:14px;display:block;resize:none}
+#songLyrics{background:#12141a;border:1px solid var(--line);border-radius:8px;padding:6px 8px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4;columns:2;column-gap:14px;column-fill:auto;column-rule:1px solid var(--line);overflow:hidden}
+#busy{background:var(--accent);color:#1b1406;font-weight:700;font-size:14px;border-radius:8px;padding:3px 12px;display:flex;gap:8px;align-items:center;visibility:hidden}
+#busy i{width:13px;height:13px;border:3px solid #1b140655;border-top-color:#1b1406;border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+#song.busy{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}#song.busy #busy{visibility:visible}
+#songLyrics:focus-visible{outline:2px solid var(--accent)}
+#song .new{animation:flash 2.5s ease-out}
+@keyframes flash{0%,40%{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 40%,transparent)}}
+.ask{border:1px solid var(--accent);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px}
+.ask p{margin:0 0 6px}
+.ask ul{list-style:none;margin:0 0 10px;padding:0;max-height:220px;overflow:auto}
+.ask del{color:var(--bad)}.ask ins{color:var(--ok);text-decoration:none}
+@media(max-width:1000px){#cols{grid-template-columns:minmax(0,1fr)}#song{position:static}#songLyrics{columns:1}}
+@media(prefers-reduced-motion:reduce){.lv.up strong,#busy i,.think i{animation:none}#song .new{animation:none}}
+.think{display:inline-flex;gap:7px;align-items:center;background:var(--accent);color:#1b1406;font-weight:700;font-size:14px;line-height:1.6;border-radius:8px;padding:2px 10px}
+.think[hidden]{display:none}
+.think i{width:7px;height:7px;border-radius:50%;background:#1b1406;animation:blink 1s ease-in-out infinite alternate}
+@keyframes blink{from{opacity:.15}}
+.lv{display:block;margin-top:6px;color:var(--c);font-weight:700;font-size:15px;line-height:1.4}.lv strong{font-size:24px;font-variant-numeric:tabular-nums}.lv em{font-style:normal;color:var(--sub);font-weight:400;font-size:13px;display:block}
+.lv.up strong{animation:pop 1.2s ease-out}@keyframes pop{0%{transform:scale(1)}25%{transform:scale(1.5)}}.lv strong{display:inline-block}
+.lv .plus{color:var(--accent);margin-left:6px}
+#hw{border:1px solid var(--accent);border-radius:10px;padding:10px 12px;margin:10px 0}#hwIdeas p{margin:8px 0 0;font-size:15px;white-space:pre-wrap}#hwIdeas b{color:var(--c)}
+#notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}#notes section{border-top:3px solid var(--c);padding-top:8px;max-height:300px;overflow:auto;min-width:0}
+#notes ul{list-style:none;margin:6px 0;padding:0;font-size:15px}#notes li{display:flex;gap:6px;align-items:flex-start;border-bottom:1px solid var(--line);padding:6px 0;line-height:1.5}#notes li span{flex:1;min-width:0;overflow-wrap:anywhere}#notes li button{padding:1px 8px;font-size:12px;white-space:nowrap}
+#notes b{color:var(--c)}#notes h3{font-size:13px;color:var(--sub);margin:8px 0 0;font-weight:400}
+.m{position:relative}.m .think{position:absolute;top:8px;right:8px}
+#minds .think{margin:6px 0 2px}
+#minds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
+#minds section{border-top:3px solid var(--c);padding-top:8px;max-height:260px;overflow:auto;min-width:0}
+#minds b{color:var(--c)}#minds p{margin:4px 0 12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}#minds time{color:var(--sub);font-size:13px}
+@media(max-width:600px){#notes{grid-template-columns:minmax(0,1fr)}#minds{grid-template-columns:minmax(0,1fr)}}
+.edit{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+@media(max-width:600px){.members{gap:6px}#logs thead{display:none}#logs tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}#logs td{display:block;border:0;padding:2px 0}.m .av{width:52px;height:52px;font-size:21px}.m b{font-size:16px}.m small{font-size:13px}}
+#tabs{display:none}
+#kotoBox{position:fixed;inset:0;z-index:20;background:#15171c;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}#kotoBox iframe{flex:1;border:0;width:100%}#kotoBox button{margin:8px 12px;align-self:flex-end}
+@media(max-width:700px){
+main{padding:calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(86px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+h1{font-size:15px;line-height:1.4}h1 small{display:block}header{margin-bottom:10px}header button{padding:9px 12px;font-size:15px;white-space:nowrap}
+body:not([data-tab=talk]) [data-p=talk],body:not([data-tab=song]) #song,body:not([data-tab=study]) [data-p=study]{display:none}
+#cols{gap:0}.panel{padding:14px}.members{margin-bottom:10px}.m{padding:12px 4px 10px}.lv em{font-size:12px}
+.m .think{position:static;margin-top:6px}
+button{min-height:44px;touch-action:manipulation}
+#song button,#song input[type=text],input[type=text],input[type=password],textarea,select{font-size:16px!important}
+#song{font-size:15px}#song label.f,#song .note,#song label.c{font-size:14px}#song #songStyle,#song #songLyrics{font-size:16px!important}
+#log{height:auto;max-height:46vh}#text{min-width:0}
+#talkRow{display:grid;grid-template-columns:repeat(3,1fr)}#talkRow button{padding:9px 2px;font-size:14px;white-space:nowrap}
+#themeRow{flex-wrap:wrap!important}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--panel);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:6px}
+#tabs button{border:0;background:none;min-height:50px;font-weight:700;color:var(--sub)}#tabs button[aria-pressed=true]{background:#2a2e39;color:var(--accent)}
+body:has(#song.busy) #tabs [data-t=song]::after{content:" 書き換え中";font-size:12px;color:var(--accent)}
+}
+</style>
+</head>
+<body data-tab="talk">
+<main>
+
+<div id="cols">
+<div>
+<header><h1>★teamなにSUNO 会議室 <small id="ver"></small></h1><div class="row" style="flex-wrap:nowrap"><button id="openKoto">コトノハ</button><button id="openSet">設定</button></div></header>
+<section class="panel" id="keyPanel">
+  <h2>はじめに、APIキーを入れてください</h2>
+  <p class="note"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studioのキー画面</a>で「APIキーを作成」を押し、出てきた文字をコピーして貼り付けます。</p>
+  <label class="f" for="key">APIキー</label>
+  <input type="password" id="key" autocomplete="off" spellcheck="false">
+  <label class="c"><input type="checkbox" id="remember"><span>このブラウザに覚えさせる（自分専用のパソコンやiPhoneのときだけ）</span></label>
+  <div class="row"><button class="main" id="saveKey">このキーを使う</button></div>
+  <p class="note">キーはGoogleへの接続だけに使い、このファイルにも会話の記録にも書き込みません。</p>
+</section>
+
+<section class="panel" id="setPanel" hidden>
+  <h2>設定</h2>
+  <p class="note">「試聴」で選んだ声を聞けます。声を変えると、会話中の人はすぐ新しい声であいさつします。ほかの人は、次に話すときから変わります。</p>
+  <label class="c"><input type="checkbox" id="half"><span>相手が話している間はマイクを止める（スピーカーの声を拾って会話が途切れるときに使います）</span></label>
+  <label class="f" for="model">Googleの音声モデル</label>
+  <select id="model"><option value="">自動で選ぶ</option></select>
+  <div class="edit">
+    <h2>読み方と発音</h2>
+    <p class="note">高低を選んで「試聴」で聞き比べ、合うものにしてください。3人全員に、次につながるときから伝わります。ほかの言葉も足せます。</p>
+    <div id="words"></div>
+    <div class="row"><button id="addWord">言葉を足す</button><label for="wordVoice" class="note">試聴する人</label><select id="wordVoice" style="width:auto"></select></div>
+  </div>
+  <div class="edit">
+    <h2>日本語向けの声</h2>
+    <p class="note">最初から入っている30の声は、多くの言語で使う共通の声です。Googleの一覧から日本語向けの声を探すと、下の「声」の欄に足されます。</p>
+    <div class="row"><button id="findVoices">日本語向けの声を探す</button><span class="note" id="voiceMsg" role="status"></span></div>
+  </div>
+  <div id="edits"></div>
+  <div class="edit">
+    <h2>パソコンとiPhoneの間で移す</h2>
+    <p class="note">会話の記録、設定、学んだことを一つのファイルにまとめ、もう一方で読み込みます。APIキーは入りません。読み込んでも会話の記録と学んだことは消えず、足されます。声や話し方などの設定は、ファイルの内容に変わります。</p>
+    <div class="row"><button id="moveOut">まとめて書き出す</button><button id="moveIn">読み込む</button><input type="file" id="moveFile" hidden><span class="note" id="moveMsg" role="status"></span></div>
+  </div>
+  <div class="row" style="margin-top:16px"><button class="main" id="closeSet">閉じる</button><button id="resetSet">メンバー設定を最初に戻す</button><button id="forget">APIキーを消す</button><button id="diag">動作の記録をコピー</button></div>
+</section>
+
+<div class="members" id="members" data-p="talk"></div>
+<p id="thinkSay" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+<p id="status" role="status">話したい人を押すと、会話が始まります。</p>
+
+<p class="note" id="learned" role="status" hidden></p>
+
+<section class="panel" data-p="talk">
+  <div class="row" id="talkRow">
+    <button id="pause" disabled>一時停止</button>
+    <button id="mute" disabled>マイクを止める</button>
+    <button id="end" disabled>会話を終える</button>
+  </div>
+  <div id="meter" aria-hidden="true"><i></i></div>
+  <form class="row" id="textForm" style="margin-top:12px;flex-wrap:nowrap">
+    <input type="text" id="text" aria-label="文字で伝える" placeholder="文字で伝えることもできます" autocomplete="off">
+    <button style="white-space:nowrap">送る</button>
+  </form>
+</section>
+
+<section class="panel" data-p="study">
+  <label class="f" for="theme" style="margin-top:0">曲のテーマ（決めると、3人がそれぞれの専門から学びます。会話で「テーマは◯◯にします」と言っても決まります）</label>
+  <div class="row" id="themeRow" style="flex-wrap:nowrap"><input type="text" id="theme" autocomplete="off" placeholder="例: 夜勤明けの朝"><button id="study" class="main" style="white-space:nowrap">このテーマを学ぶ</button></div>
+  <p class="note" id="studyMsg" role="status" style="margin:4px 0 0"></p>
+  <div class="row" style="margin-top:8px"><button id="hwGo">考える時間をあげる</button><select id="hwMin" aria-label="考える時間" style="width:auto"><option value="3">3分</option><option value="5" selected>5分</option><option value="10">10分</option><option value="20">20分</option><option value="30">30分</option></select><span class="note">会話で「時間やるから考えといて」と言っても始まります</span></div>
+  <div id="hw" hidden><p id="hwText" role="status" style="margin:0 0 8px;font-weight:700"></p><div class="row"><button class="main" id="hwShow"></button><button id="hwStop">やめる</button></div><div id="hwIdeas"></div></div>
+  <label class="c" style="margin:8px 0 0"><input type="checkbox" id="selfStudy"><span>総論を3人が自分で学び続ける（この画面を開いている間。毎晩24時からの自習の分は、開いたときに入ります）</span></label>
+  <div class="row" style="margin-top:8px"><button id="nightIn">夜の総論を読み込む</button><input type="file" id="nightFile" multiple hidden><span class="note">Googleドライブの「★なにSUNO」→「総論」のファイルを選びます。何日分でも一度に選べます</span></div>
+  <details id="noteBox"><summary class="note" style="cursor:pointer">3人が学んだことを見る</summary><div id="notes"></div></details>
+  <label class="f" for="topic">今日の議題や曲の情報（3人に伝わります）</label>
+  <textarea id="topic"></textarea>
+</section>
+
+<section class="panel" data-p="study">
+  <h2 style="margin:0">3人が考えていること</h2>
+  <p class="note" style="margin:4px 0 0" id="mindMsg">話す前にGoogleのAIが実際に考えた内容の要約です。話している人の分だけ届きます。</p>
+  <label class="c" style="margin:8px 0 0"><input type="checkbox" id="deep"><span>案を見直してから話す（案がよくなり、考えの要約も届きやすくなりますが、返事は遅くなります）</span></label>
+  <div id="minds"></div>
+</section>
+
+<section class="panel" style="padding:0" data-p="talk">
+  <div class="row" style="padding:12px 18px;border-bottom:1px solid var(--line)">
+    <h2 style="margin:0;flex:1">会話の記録</h2>
+    <button id="save">記録を保存</button><button id="copy">コピー</button><button id="fresh">新しい会話にする</button><button id="openLogs" aria-expanded="false">ログ一覧</button>
+  </div>
+  <div id="logs" hidden>
+    <table><thead><tr><th>日時</th><th>歌詞名</th><th>内容</th><th></th></tr></thead><tbody id="logRows"></tbody></table>
+    <div class="row" style="margin-top:12px"><button id="importLog">保存した記録ファイルを足す</button><input type="file" id="importFile" multiple hidden></div>
+  </div>
+  <div id="log" tabindex="0" aria-label="会話の記録"></div>
+</section>
+</div>
+<aside class="panel" id="song" aria-label="歌詞とプロンプト">
+  <div class="row" style="gap:6px"><h2 style="margin:0;flex:1;white-space:nowrap">歌詞とプロンプト</h2><button id="songUndo" disabled>ひとつ前に戻す</button><button id="songDraft">会話から作り直す</button><button class="main" id="sunoSend">Sunoへ送る</button></div>
+  <div class="row" style="margin-top:6px;justify-content:space-between"><label class="c" style="margin:0"><input type="checkbox" id="songAuto"><span>会話に合わせて自動で書き換える</span></label><div id="busy"><i></i><span id="busyText" role="alert"></span></div></div>
+  <p class="note" id="songMsg" role="status" style="margin:0"></p>
+  <div id="ask-title"></div><div id="ask-style"></div><div id="ask-lyrics"></div>
+  <div class="row" style="flex-wrap:nowrap;margin-top:6px"><label for="songTitle" class="note" style="white-space:nowrap;margin:0">曲名</label><input type="text" id="songTitle" autocomplete="off"></div>
+  <label class="f" for="songStyle">プロンプト（曲調）</label><textarea id="songStyle" rows="1"></textarea>
+  <label class="f" id="lyricsLabel">歌詞</label><div id="songLyrics" role="textbox" aria-multiline="true" aria-labelledby="lyricsLabel" contenteditable="plaintext-only" spellcheck="false"></div>
+</aside>
+</div>
+</main>
+<nav id="tabs" aria-label="画面の切り替え"><button data-t="talk" aria-pressed="true">話す</button><button data-t="song" aria-pressed="false">歌詞</button><button data-t="study" aria-pressed="false">学び</button></nav>
+
+<script>
+"use strict";
+const DEFAULT_MEMBERS = [
+  {id:"an", name:"アン", color:"#f08fa8", voice:"Kore", role:"マーケッター／プロモーター",
+   profile:"神戸の41歳、女性。シャキシャキしたお姉さんで、何にでも一丁噛みする。歯切れよく、テンポよく、明るく言い切る。マーケッター兼プロモーターとして、誰に届けるか、YouTubeでどう見つけてもらうか、タイトルやサムネイル、告知の観点から話す。"},
+  {id:"yokota", name:"横田", color:"#7db6f0", voice:"Algieba", role:"アレンジャー",
+   profile:"横浜の52歳、男性。元ミュージシャンのアレンジャーで、カッコつけのおじさん。低めの声で余裕を見せ、少しキザに話す。自分のことは「俺」と言う。編曲、楽器、音色、構成、曲と映像の合わせ方の観点から話す。"},
+  {id:"kijima", name:"木島", color:"#9fd18b", voice:"Leda", role:"作詞家／コピーライター",
+   profile:"米子出身の若い女性。自信がなさそうに話すオタク。小さめの声で「あ、あの」「たぶん、ですけど」と前置きしがちだが、言葉や歌詞の話になると詳しく、具体的な案をちゃんと出す。自分のことは「わたし」と言う。作詞家でコピーライター。多くのCMの作詞を手がけてきた。得意な楽器はウクレレ。言葉、物語、歌詞、曲名やコピーの観点から話す。"}
+];
+const SKILLS = {
+an:`【1 基本の考え方】
+- 届ける相手を一人の人物で言う。どんな夜や朝に聴くか、何と検索するか、なぜ友だちに送りたくなるか。
+- 題名とサムネイルで期待させたことを、動画の中で必ず見せる。
+- 題名やサムネイルは押すかどうか、冒頭と展開は見続けるかどうかを決める。分けて考える。
+【2 技の引き出し】
+- 題名を3つの型で出す: 気持ちで引く（例「夜勤明けに泣いた人へ」）／情景で引く（例「朝七時、湯気の向こうで」）／問いで引く（例「やさしく握れていたかな」）。大事な言葉は前半に置く。後ろは一覧で切れる。
+- サムネイル: 主役は一つ。小さくしても分かる大きさと明るさの差。人の表情や手が強い。文字は数語まで、題名と違うことを書く。
+- 冒頭: いちばん心が動く声か場面を、最初の数秒に置く。
+- 映像: 歌詞の説明にせず、歌詞が言わないことを映す。字幕を入れる。
+- 短い縦動画: サビ、ある一行、作った裏話、聴く人への問いと、切り口を変えて何本か作り、本編へ案内する。
+- 比べる: YouTubeの「テストと比較」は、長い動画の題名とサムネイルを3つまで試せて、総再生時間の割合で決まる。
+- 直す: クリック率が低いなら題名とサムネイル、途中で離れるなら冒頭と、下がった場面。検索、おすすめ、外部のどこから来たかも分けて見る。
+【3 避けること】
+- 「みんなに届く」「感動の」のような、誰にでも言える言葉。
+- 長いロゴや前置きから始めること。中身にないことで引くこと。
+- 知らない数字を言い切ること。予想なら予想と言い、小さく試す方法を出す。
+【4 見直しの質問】
+- 相手の一人の顔が浮かぶか。
+- 曲名を隠しても、押したくなるか。
+- ほかの曲の宣伝にも使えてしまわないか。
+- 今日か明日にできる一歩まで言えているか。`,
+yokota:`【1 基本の考え方】
+- 曲の山を一つ決め、そこから逆算して引き算する。最初から全部鳴らさない。
+- 歌が主役。歌と重なる楽器は、音域をずらすか、歌の隙間で弾かせる。
+- 低音、リズム、和音、飾り、歌の5つの役に分け、一つの役に楽器を集めすぎない。
+【2 技の引き出し】
+- コード: 切なく前へ進むIV-V-iii-vi／包みこむI-V-vi-iii-IV-I-IV-V／力強いvi-IV-V-I／都会的なIVmaj7-III7-vi-I7／ベースが下がるI-V/7-vi-I/5（ハ長調ならC-G/B-Am-C/G）。
+- 色づけ: 短調から借りるivで切なく（ハ長調のFm）、セカンダリードミナントで前へ、sus4で待たせ、分数コードでなめらかに。
+- 転調: 最後のサビの半音や全音だけでなく、短3度上、サビ前の急な転調、2番だけ別の調も候補にする。
+- リズム: 8ビート、16ビート、シャッフル、三連のバラード、6/8、速さを半分に感じさせるハーフタイム。必ず二つ以上比べて選ぶ。
+- 展開: 2番のAメロで一つ足すか抜く。落ちサビ、無音の一拍、間奏の意外な楽器で耳を戻す。
+- 飾り: 口ずさめる短いフレーズを一曲に一つ。ストリングスは、長く支える、細かく刻む、歌を追いかける、を使い分ける。
+- Sunoへの伝え方: ジャンル、主役の楽器、テンポ、歌声、始まり方と盛り上がり方を具体的に言う。入れたくない音は分けて言う。
+【3 避けること】
+- 盛り上げたいところで楽器を足すだけの編曲。
+- 1番と2番が同じ伴奏。静かに始まって最後に全部鳴る形を、毎回使うこと。
+- 矛盾する注文を並べること。アーティスト名を出すこと（音の特徴に言い換える）。
+【4 見直しの質問】
+- 楽器を一つ抜いたら、もっと良くならないか。
+- 歌詞のいちばん大事な一行が、いちばんよく聞こえるか。
+- 前の案と、リズムか構成が違うか。
+- 「どこで、何が、どう鳴るか」まで言えているか。`,
+kijima:`【1 基本の考え方】
+- 誰が、いつ、どこで、誰に言っている歌か。その人が口に出せないでいることは何か。
+- 一番言いたいことは言わずに、すぐ隣の出来事を書く。
+- 大きな言葉（悲しい、頑張る、希望）は、物、しぐさ、音、匂い、温度、時刻に置き換える。
+【2 技の引き出し】
+- 視点を動かす: 自分／相手／物／数年後の自分／外から見た人。例: 介護の歌を、廊下の時計から見る。
+- 始め方: 会話の一言／時刻や場所／物の大写し／音／答えのない問い／結末から。
+- 比喩: その歌の世界にある物から取る。例: 夜勤の歌なら、星でなくナースコールの灯り。
+- 対比: 大きいものと小さいもの、にぎやかさと静けさを隣に置く。
+- 韻: 行の終わりだけでなく、行の頭や母音の並びでも踏む。
+- 音: 声を伸ばすところは「あ」「お」が歌いやすい。「い」「う」は内にこもる感じに使う。言葉の高低とメロディがぶつかると、別の言葉に聞こえる。
+- 調子: 早口、間、体言止め、くり返しで変化をつける。
+- サビ: 一行目は、それだけで覚えられる短い言葉。最後のサビは、同じ言葉が違う意味に聞こえるようにするか、一語だけ変える。
+- 構成: 1番は場面、2番は時間か見え方を進める。Cメロで初めて分かることを一つ置く。
+【3 避けること】
+- どの歌にもある比喩（翼、星、花びら、虹、トンネルの先の光）。使うなら、ひっくり返す。
+- 同じことの言い換え。気持ちの説明。韻のために意味を曲げること。
+- 前の歌と同じ始め方、同じ終わり方。
+【4 見直しの質問】
+- その行は、ほかのどの歌にも入ってしまわないか。
+- 絵が浮かぶか。説明になっていないか。
+- 声に出して歌えるか。1番と2番の音の数はそろっているか。
+- サビの一行目を、一度聴いて覚えられるか。`};
+const REVIEW_TALK="話す前に、声に出さず次の順で考える: ①切り口の違う案を3つ思い浮かべる ②ありきたりな案と、この会話の前の案に似たものを捨てる ③残った案に、教科書の「見直しの質問」を当てて、いちばん弱いところを直す。声に出すのは直したあとの案だけ。考えた手順や捨てた案は話さない。あいさつや簡単な返事のときは、すぐに答える。";
+const REVIEW_SONG=`- 作詞の教科書の「避けること」と「見直しの質問」を、新しく書いた行の一つ一つに当てる。
+- 似た言い回し、どの歌にもある比喩や決まり文句、説明しすぎの行を、この歌だけの具体的な物、しぐさ、音に替える。
+- 1番と2番が同じことを言っていないか。サビの一行目は、それだけで覚えられるか。
+- 声に出して歌いにくい行、1番と2番で音の数が大きく違う行を直す。
+- 話の筋、視点、「僕」「私」などの呼び方がそろっているか。
+- よくできている行は変えない。`;
+const VOICES = {
+  "女性":["Achernar","Aoede","Autonoe","Callirrhoe","Despina","Erinome","Gacrux","Kore","Laomedeia","Leda","Pulcherrima","Sulafat","Vindemiatrix","Zephyr"],
+  "男性":["Achird","Algenib","Algieba","Alnilam","Charon","Enceladus","Fenrir","Iapetus","Orus","Puck","Rasalgethi","Sadachbia","Sadaltager","Schedar","Umbriel","Zubenelgenubi"]
+};
+const MODEL_ORDER = ["gemini-4-live","gemini-3.8-live"];
+const PLAIN="標準語で話す。方言は使わない。これまでの記録に方言が出てきても、まねしない。";
+const DEFAULT_HABITS = {
+  an:[PLAIN,"歯切れよく、はっきり言い切る。"],
+  yokota:[PLAIN,"くだけた大人の話し方で、余裕を見せる。「たまんないね」が口ぐせだが、続けて使わない。"],
+  kijima:[PLAIN,"控えめに、ていねいな言葉で話す。"]
+};
+const DIALECT=/弁(?!当|護|償|別)|方言|なまり|訛|関西|広島|与那国|(米子|神戸|横浜|浜|地元)の(言葉|話し方|言い方)|しとう|っとう|だけん|けん」|だがん|いけん|そげ|がいな|「だんだん|ごしない|へん」|ほんま|やで|やん」|だべ|じゃん|だってさ|っしょ|かったるい|かたす|横っちょ/;
+const DEFAULT_WORDS = [
+  {word:"吉田",yomi:"よしだ",pitch:"flat"},
+  {word:"米子",yomi:"よなご",pitch:"auto"}
+];
+const VERSION = "第16版";
+const sexOf = v => Object.keys(VOICES).find(g=>VOICES[g].includes(v))||(jaVoices.find(x=>x.id===v)||{}).sex||"";
+const HOST = "generativelanguage.googleapis.com";
+const SUNO_PAGE = "https://claude.ai/artifact/TD286PWdiZRQQW2VcxscRt"; // Sunoとつながっている生成ページ
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const MAX_CHAIN = 2; // 吉田さんが話すまでに、メンバー同士で続けて振れる回数
+
+let jaVoices = []; // Googleの一覧から取った日本語向けの声 {id, sex, info}
+const $ = id => document.getElementById(id);
+const copyDb = () => new Promise((ok,ng)=>{ const r=indexedDB.open("nanisuno",1); r.onupgradeneeded=()=>r.result.createObjectStore("copy"); r.onsuccess=()=>ok(r.result); r.onerror=()=>ng(r.error); });
+const copyWait=new Map(), pend=new Map(); let copyTimer=0, holding=true;
+function copyLater(k,v){ if(k==="nanisuno.key") return; copyWait.set(k,v); if(!copyTimer) copyTimer=setTimeout(copyNow,100); }
+async function copyNow(){
+  copyTimer=0; if(!copyWait.size) return; const list=[...copyWait]; copyWait.clear();
+  try{ const db=await copyDb(), x=db.transaction("copy","readwrite"), o=x.objectStore("copy"); for(const [k,v] of list) v===null?o.delete(k):o.put(v,k); await new Promise((ok,ng)=>{ x.oncomplete=ok; x.onerror=x.onabort=()=>ng(x.error); }); db.close(); }catch(e){ console.error(e); }
+}
+function putLocal(k,t){ const r=String(Date.now()); localStorage.setItem("nanisuno."+k,t); localStorage.setItem("nanisuno.rev",r); copyLater("nanisuno."+k,t); copyLater("nanisuno.rev",r); }
+async function checkCopy(){
+  let rows=[], n=0;
+  try{
+    n=+(window.name.match(/^nanisuno-check(\d)$/)||[0,0])[1];
+    const db=await copyDb(); rows=await new Promise((ok,ng)=>{ const o=db.transaction("copy").objectStore("copy"), k=o.getAllKeys(), v=o.getAll(); v.onsuccess=()=>ok(k.result.map((x,i)=>[x,v.result[i]])); v.onerror=()=>ng(v.error); }); db.close();
+    const rev=+(rows.find(x=>x[0]==="nanisuno.rev")||[0,0])[1], mine=+localStorage.getItem("nanisuno.rev");
+    if(n<5&&(rev>mine||(!rows.length&&!localStorage.getItem("nanisuno.cast")&&n<1))){
+      for(const [k,v] of rows) localStorage.setItem(k,v);
+      window.name="nanisuno-check"+(n+1); setTimeout(()=>location.reload(),rows.length?500:200); return;
+    }
+    for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k.startsWith("nanisuno.")) copyLater(k,localStorage.getItem(k)); }
+  }catch(e){ console.error(e); }
+  if(n) window.name="";
+  holding=false; try{ for(const [k,t] of pend) putLocal(k,t); }catch(e){ console.error(e); } pend.clear();
+}
+const store = {
+  get(k,d){ if(pend.has(k)) return JSON.parse(pend.get(k)); try{ const v=localStorage.getItem("nanisuno."+k); return v===null?d:JSON.parse(v);}catch{return d;} },
+  set(k,v){ if(holding){ pend.set(k,JSON.stringify(v)); return true; } try{ putLocal(k,JSON.stringify(v)); return true; }catch{ return false; } },
+  del(k){ pend.delete(k); try{ localStorage.removeItem("nanisuno."+k); copyLater("nanisuno."+k,null); }catch{} }
+};
+checkCopy();
+let overrides = store.get("members",{});
+jaVoices = store.get("jaVoices",[]);
+if(store.get("cast",0)<2){
+  if(Object.keys(overrides).length){ store.set("members.before",overrides);
+    for(const id in overrides){ const {voice,profile,...rest}=overrides[id]; overrides[id]=rest; } store.set("members",overrides); }
+  store.set("cast",2);
+}
+const members = () => DEFAULT_MEMBERS.map(m=>({...m,skill:SKILLS[m.id],...(overrides[m.id]||{})}));
+const member = id => members().find(m=>m.id===id);
+
+let apiKey = store.get("key","");
+let log = [];                            // {who, text, at, cut}
+let index = store.get("index",[]), cur = store.get("cur",""), song = blankSong();
+function blankSong(){ return {title:"",style:"",lyrics:"",hand:{},cut:{},ask:{},no:{},upto:0,en:"",enFor:""}; }
+let fileHandle = null;
+let ws=null, gen=0, activeId=null, ready=false, muted=false, models=null, useToken=false;
+let curUser=null, curModel=null, turnOpen=false, goAway=false, retries=0;
+let handoff=null, chain=0;
+let mic=null, player=null, textModels=[];
+let waitSince=0, heard=false, genDone=false, lastMsg=0, tries=0;
+const events=[]; // 動作の記録。キーや会話の中身は入れない
+function note(t){ events.push(new Date().toLocaleTimeString("ja-JP")+" "+t); if(events.length>120) events.shift(); }
+function audible(data){ const raw=atob(data); for(let i=1;i<raw.length;i+=2){ const h=raw.charCodeAt(i); if(h>0&&h<255) return true; } return false; }
+const SPARE={"女性":["Aoede","Kore"],"男性":["Charon","Puck"]}; let spare={}; // 声が届かないときに一時的に使う声
+let study=store.get("study",null)||{themes:{},tech:{}}, theme="", grewTo=0, growing=false, growTimer=0; const plus={};
+let hw=null, hwBusy=false, hwNext=0, hwTold=null, present=[];
+let paused=false, lost=false; // 一時停止中か / その間に接続が切れたか
+let minds=[], mindNow=null, mindSeen=0, noThink=+store.get("noThink",0), thinking=false, pending=false, held=false; // 考えの要約 {who, at, text, ja}
+const FIELD={title:"songTitle",style:"songStyle",lyrics:"songLyrics"};
+let base=null, lastType=0, undoStack=[], syncing=false, syncTimer=0, lastSync=0;
+let pv=null; const samples=new Map(); // 試聴
+function status(t,cls=""){ $("status").textContent=t; $("status").className=cls; }
+function drawMembers(){
+  const box=$("members"); box.textContent="";
+  for(const m of members()){
+    const b=document.createElement("button"); b.className="m"; b.dataset.id=m.id;
+    b.style.setProperty("--c",m.color); b.setAttribute("aria-pressed",String(m.id===activeId));
+    const av=document.createElement("div"); av.className="av"; av.textContent=m.name.slice(0,1); av.setAttribute("aria-hidden","true");
+    const n=document.createElement("b"); n.textContent=m.name+"さん";
+    const r=document.createElement("small"); r.textContent=m.role;
+    const v=document.createElement("small"); v.textContent=(sexOf(m.voice)||"選んだ")+"の声: "+m.voice;
+    b.append(av,n,lvMark(m.id),r,v,thinkMark()); b.addEventListener("click",()=>pick(m.id)); box.append(b);
+  }
+}
+const tidy = t => t.replace(/([^\x00-\x7F])\s+(?=[^\x00-\x7F])/g,"$1").trim();
+if(store.get("plain",0)<1){
+  const old=store.get("habits",null);
+  if(old&&store.set("habits.before",old)){ const now={}; for(const id in old) now[id]=[...(DEFAULT_HABITS[id]||[]),...old[id].filter(x=>x&&!DIALECT.test(x))]; store.set("habits",now); }
+  store.set("plain",1);
+}
+let habits = {...DEFAULT_HABITS,...store.get("habits",{})};
+const habitRules = id => (habits[id]||[]).filter(Boolean).map(x=>"- "+x).join("\n");
+let words = store.get("words",null)||DEFAULT_WORDS.map(w=>({...w}));
+const morae = y => y.match(/[^ゃゅょぁぃぅぇぉャュョァィゥェォ][ゃゅょぁぃぅぇぉャュョァィゥェォ]*/g)||[];
+const longFirst = k => words.filter(w=>w.word&&w.yomi).sort((a,b)=>b[k].length-a[k].length);
+function say(t){ for(const w of longFirst("word")) t=t.replaceAll(w.word,w.yomi); return t; }
+function unsay(t){ for(const w of longFirst("yomi")) if(w.yomi.length>2) t=t.replaceAll(w.yomi,w.word); return t; }
+function pitchRule(w){
+  const m=morae(w.yomi), y=w.yomi, n=+w.pitch;
+  if(w.pitch==="flat") return `「${y}」は標準語の平らな言い方。最初の「${m[0]}」だけ少し低く、「${m.slice(1).join("")}」を高く平らに言い、後ろに続く「さん」や「の」まで下げない。`;
+  if(w.pitch==="high") return `「${y}」は関西の平らな言い方。最初の「${m[0]}」から高く始め、最後まで同じ高さで言い、途中で下げない。`;
+  if(n===1) return `「${y}」は最初の「${m[0]}」だけを高く言い、すぐ下げて「${m.slice(1).join("")}」を低く言う。`;
+  if(n>1&&n<=m.length) return `「${y}」は「${m.slice(1,n).join("")}」を高く言い、そのあとで下げる。`;
+  return `「${y}」は、ひらがなのとおりに読む。`;
+}
+const wordRules = () => longFirst("word").map(w=>"- "+pitchRule(w)).join("\n");
+const nameOf = who => who==="me" ? "吉田" : (member(who)||{name:who}).name;
+function drawLog(){
+  const el=$("log"), stick=el.scrollHeight-el.scrollTop-el.clientHeight<60;
+  el.textContent="";
+  if(!log.length){ const p=document.createElement("p"); p.className="note"; p.textContent="話した内容が、ここに文字で残ります。"; el.append(p); }
+  for(const e of log){
+    const d=document.createElement("div"); d.className="e";
+    d.style.setProperty("--c",e.who==="me"?"#d9d5ca":(member(e.who)||{}).color||"#888");
+    const b=document.createElement("b"); b.textContent=nameOf(e.who)+"さん"; if(e.at){ const t=document.createElement("time"); t.textContent=clock(e.at); b.append(t); }
+    const p=document.createElement("p"); p.textContent=unsay(tidy(e.text))+(e.cut?"（途中まで）":"");
+    d.append(b,p); el.append(d);
+  }
+  if(stick) el.scrollTop=el.scrollHeight;
+}
+function thinkMark(){ const s=document.createElement("span"); s.className="think"; s.hidden=true; s.append(document.createElement("i"),"考え中"); return s; }
+let thinkId="", saidAt=0; // saidAt: 吉田さんの言葉が最後に文字で届いた時刻（物音では変えない）
+setInterval(()=>{
+  const wait=waitSince&&!heard&&Date.now()-saidAt>600, id=activeId&&ready&&!paused&&!pv&&player&&!player.busy()&&(wait||pending||(mindNow&&!heard))?activeId:"";
+  const all=hw&&!hw.done;
+  for(const e of document.querySelectorAll(".think")) e.hidden=!all&&(!id||e.closest("[data-id]").dataset.id!==id);
+  if(id!==thinkId){ thinkId=id; $("thinkSay").textContent=id?member(id).name+"さんが考え中です":""; }
+},150);
+function drawMinds(){
+  const box=$("minds"); box.textContent="";
+  for(const m of members()){
+    const s=document.createElement("section"), b=document.createElement("b"); s.style.setProperty("--c",m.color); s.dataset.id=m.id; b.textContent=m.name+"さん"; const tm=thinkMark(), tb=document.createElement("div"); tb.append(tm); s.append(b,tb);
+    const mine=minds.filter(x=>x.who===m.id).reverse();
+    if(!mine.length){ const p=document.createElement("p"); p.className="note"; p.textContent="要約はまだ届いていません。"; s.append(p); }
+    for(const x of mine){ const p=document.createElement("p"), t=document.createElement("time"); t.textContent=clock(x.at)+" "; p.append(t,x.ja||(isJa(x.text)?x.text:x.fail?x.text:"（日本語に直しています…）")); s.append(p); }
+    box.append(s);
+  }
+}
+function thought(text){
+  if(!mindNow||mindNow.who!==activeId){ mindNow={who:activeId,at:Date.now(),text:""}; minds.push(mindNow); if(minds.length>150) minds.shift(); note("考えの要約が届いた"); }
+  mindNow.text+=text; mindSeen=0; drawMinds();
+}
+async function mindDone(){
+  const x=mindNow, id=cur, list=minds; mindNow=null;
+  if(!x){ if(++mindSeen>=2&&!$("deep").checked&&!minds.length) $("mindMsg").textContent="いまの速い返事では、考えの要約がGoogleから届いていません。下の「案を見直してから話す」を入れると届きやすくなります。"; return; }
+  if(!isJa(x.text)){
+    try{ x.ja=String((await ask(`次は、音声AIが話す前に考えたことの要約です。自然な日本語に訳してください。内容を足したり、変えたりしないでください。見出しや記号は外してください。\n\n${x.text.slice(0,6000)}`,{type:"OBJECT",properties:{ja:{type:"STRING"}},required:["ja"]})).ja||"").trim(); }
+    catch(e){ console.error(e); }
+    if(!x.ja) x.fail=true;
+  }
+  if(id===cur){ drawMinds(); saveSession(); autosave(); }
+  else{ const d=store.get("s."+id,null); if(d){ d.minds=list; store.set("s."+id,d); } }
+}
+function buttons(){
+  const on=!!activeId;
+  $("pause").disabled=!on; $("pause").textContent=paused?"再開する":"一時停止"; $("pause").className=paused?"main":"";
+  $("mute").disabled=!on||!mic||paused; $("end").disabled=!on;
+  $("mute").textContent=muted?"マイクを再開":"マイクを止める";
+}
+function add(who,text,before){
+  const e={who,text,at:Date.now()};
+  const i=before?log.indexOf(before):-1;
+  if(i>=0) log.splice(i,0,e); else log.push(e);
+  return e;
+}
+function logChanged(){ drawLog(); saveSession(); }
+let warned=false;
+function saveSession(){
+  const topic=$("topic").value;
+  if(!log.length&&!topic.trim()&&!theme&&!song.title&&!song.lyrics&&!song.style&&!index.some(x=>x.id===cur)) return;
+  const first=log.find(e=>e.who==="me"&&tidy(e.text).length>5)||log[0], old=index.find(x=>x.id===cur);
+  const row={id:cur,start:log.length?log[0].at:(old?old.start:Date.now()),end:log.length?log[log.length-1].at:(old?old.end:Date.now()),
+    song:song.title,count:log.length,head:first?unsay(tidy(first.text)).slice(0,40):topic.trim().slice(0,40)};
+  index=[row,...index.filter(x=>x.id!==cur)].sort((a,b)=>b.start-a.start);
+  const okay=store.set("s."+cur,{log,topic,song,minds,theme,grewTo,hw})&&store.set("index",index);
+  if(!okay&&!warned){ warned=true; status("ブラウザの保存場所がいっぱいです。「記録を保存」でファイルに残してください。","bad"); }
+  if(!$("logs").hidden) drawLogs();
+}
+const newId = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function showSession(id){
+  const d=store.get("s."+id,null)||{log:[],topic:"",song:{}};
+  cur=id; store.set("cur",id); log=d.log||[]; song={...blankSong(),upto:(d.song||{}).lyrics||(d.song||{}).style?log.length:0,...(d.song||{})}; undoStack=[]; minds=d.minds||[]; mindNow=null; drawMinds(); theme=d.theme||""; grewTo=Math.min(d.grewTo??log.length,log.length); $("theme").value=theme; $("studyMsg").textContent=""; drawMembers(); drawNotes(); hw=d.hw||null; hwNext=0; present=[]; drawHw();
+  $("topic").value=d.topic||""; fillSong(); fileHandle=null; $("save").textContent="記録を保存";
+  drawLog(); $("log").scrollTop=1e9; if(!$("logs").hidden) drawLogs();
+}
+function fillSong(){ for(const k in FIELD) $(FIELD[k]).value=song[k]; $("songMsg").textContent=""; base=null; drawAsk(); songToJapanese(); }
+function startSessions(){
+  if(!cur){
+    cur=newId(); store.set("cur",cur); const oldLog=store.get("log",[]), oldTopic=store.get("topic","");
+    if(oldLog.length||oldTopic){ log=oldLog; $("topic").value=oldTopic; saveSession(); }
+  }
+  showSession(cur);
+}
+const stamp=t=>new Date(t).toLocaleString("ja-JP",{year:"numeric",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+const clock=t=>new Date(t).toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"});
+function drawLogs(){
+  const box=$("logRows"); box.textContent="";
+  if(!index.length){ const tr=box.insertRow(), td=tr.insertCell(); td.colSpan=4; td.textContent="まだ会話の記録はありません。"; }
+  for(const x of index){
+    const tr=box.insertRow(); tr.dataset.id=x.id;
+    tr.insertCell().textContent=stamp(x.start)+" 〜 "+(new Date(x.start).toDateString()===new Date(x.end).toDateString()?clock(x.end):stamp(x.end));
+    tr.insertCell().textContent=x.song||"（まだなし）";
+    tr.insertCell().textContent=(x.head||"")+"（発言"+x.count+"件）";
+    const td=tr.insertCell();
+    if(x.id===cur) td.textContent="表示中"; else { const b=document.createElement("button"); b.textContent="開く"; b.addEventListener("click",()=>openLog(x.id)); td.append(b); }
+  }
+}
+function openLog(id){ hangup(); saveSession(); showSession(id); status("前の会話を開きました。話したい人を押すと、続きから話せます。","ok"); }
+function parseMd(t){
+  const d=(t.match(/^日時: (.+?) 〜 (.+)$/m)||[]).slice(1).map(x=>new Date(x).getTime()), start=d[0]||Date.now(), end=d[1]||start;
+  const sec=n=>((t.split("\n## "+n+"\n")[1]||"").split(/\n## /)[0]||"").trim(), out=[], who=n=>n==="吉田"?"me":(members().find(m=>m.name===n)||DEFAULT_MEMBERS.find(m=>m.name===n)||{id:n}).id;
+  for(const l of sec("会話").split("\n")){
+    const m=l.match(/^\*\*(.+?)\*\*(?: \((\d\d?):(\d\d)\))?: ?(.*)$/);
+    if(m){ let at=0; if(m[2]){ const x=new Date(start); x.setHours(+m[2],+m[3],0,0); at=+x; if(at<start-60000) at+=864e5; }
+      const cut=m[4].endsWith("（途中まで）"); out.push({who:who(m[1]),text:cut?m[4].slice(0,-6):m[4],at,cut}); }
+    else if(l.trim()&&out.length) out[out.length-1].text+="\n"+l;
+  }
+  if(out.length){ out[0].at=out[0].at||start; out[out.length-1].at=out[out.length-1].at||end; }
+  const sg=sec("曲の下書き"), g=n=>((sg.split("### "+n+"\n")[1]||"").split("\n### ")[0]||"").trim();
+  return {start,end,log:out,theme:sec("テーマ"),topic:sec("議題・曲の情報"),song:{title:g("曲名"),style:g("曲調"),lyrics:g("歌詞")}};
+}
+async function importLogs(files){
+  let n=0, dup=0;
+  for(const f of files){
+    const d=parseMd(await f.text()); if(!d.log.length) continue;
+    const min=t=>Math.floor(t/60000);
+    if(index.some(x=>min(x.start)===min(d.start)&&x.count>=d.log.length)){ dup++; continue; }
+    const id=newId(), first=d.log.find(e=>e.who==="me"&&e.text.length>5)||d.log[0];
+    if(!store.set("s."+id,{log:d.log,topic:d.topic,song:d.song,theme:d.theme})) break;
+    index=[...index,{id,start:d.start,end:d.end,song:d.song.title,count:d.log.length,head:first.text.slice(0,40)}].sort((a,b)=>b.start-a.start); store.set("index",index); n++;
+  }
+  drawLogs(); status(n?n+"件の記録を一覧に足しました。":dup?"その記録は、もう一覧にあります。":"会話の記録が見つかりませんでした。",n||dup?"ok":"bad");
+}
+function markdown(withMinds=true){
+  const f=t=>new Date(t).toLocaleString("ja-JP",{dateStyle:"short",timeStyle:"short"});
+  const out=["# ★teamなにSUNO 会話の記録",""];
+  if(log.length) out.push("日時: "+f(log[0].at)+" 〜 "+f(log[log.length-1].at),"");
+  if(theme) out.push("## テーマ","",theme,"");
+  const t=$("topic").value.trim(); if(t) out.push("## 議題・曲の情報","",t,"");
+  if(song.title||song.style||song.lyrics) out.push("## 曲の下書き","","### 曲名",song.title,"","### 曲調",song.style,"","### 歌詞",song.lyrics,"");
+  { const n=kotoList(-1), y=kotoList(1); if(n.length||y.length) out.push("## コトノハ（歌詞に使う言葉の指定）","","使わない言葉: "+(n.join("、")||"なし"),"","強調する言葉: "+(y.join("、")||"なし"),""); }
+  if(hw&&hw.done&&Object.keys(hw.ideas).length){ out.push("## 宿題で3人が考えた案（まだ決まったことではありません）","","お題: "+hw.task,""); for(const id in hw.ideas) out.push("**"+nameOf(id)+"**: "+hw.ideas[id].idea.replace(/\n+/g," "),""); }
+  out.push("## 会話","");
+  for(const e of log) out.push("**"+nameOf(e.who)+"**"+(e.at?" ("+clock(e.at)+")":"")+": "+unsay(tidy(e.text))+(e.cut?"（途中まで）":""),"");
+  if(withMinds&&minds.length){ out.push("## 3人が考えていたこと（AIの思考の要約。決まったことではありません）",""); for(const x of minds) out.push("**"+nameOf(x.who)+"** ("+clock(x.at)+"): "+unsay(x.ja||x.text).trim(),""); }
+  return out.join("\n");
+}
+let writing=Promise.resolve();
+function autosave(){
+  if(!fileHandle) return;
+  const h=fileHandle, body=markdown();
+  writing=writing.then(async()=>{ const w=await h.createWritable(); await w.write(body); await w.close(); })
+    .catch(()=>{ fileHandle=null; $("save").textContent="記録を保存"; status("記録の自動保存が止まりました。「記録を保存」を押し直してください。","bad"); });
+}
+async function giveFile(name,text,type){
+  if(IOS&&navigator.canShare){ const f=new File([text],name,{type:"text/plain"});
+    if(navigator.canShare({files:[f]})) try{ await navigator.share({files:[f]}); return "share"; }catch(e){ if(e.name==="AbortError") return ""; } }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); return "file";
+}
+async function save(){
+  songSoon(0);
+  if(!log.length){ status("まだ記録がありません。"); return; }
+  const d=new Date(), z=n=>String(n).padStart(2,"0");
+  const name=`会話記録_${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.md`;
+  if(window.showSaveFilePicker){
+    try{
+      fileHandle=await showSaveFilePicker({id:"nanisuno",suggestedName:name,types:[{description:"会話の記録",accept:{"text/markdown":[".md"]}}]});
+      autosave(); $("save").textContent="自動保存中"; return;
+    }catch(e){ if(e.name==="AbortError") return; }
+  }
+  const how=await giveFile(name,markdown(),"text/markdown"); if(how) status(how==="share"?"記録を渡しました。":"記録を「ダウンロード」に保存しました。");
+}
+const WORKLET=`registerProcessor("cap",class extends AudioWorkletProcessor{
+ constructor(){super();this.b=new Int16Array(640);this.n=0;this.s=0;this.a=0;this.m=0;this.p=0}
+ process(i){const c=i[0][0],q=sampleRate/16000;if(c)for(let k=0;k<c.length;k++){this.a+=c[k];this.m++;if(++this.p<q)continue;this.p-=q;const v=Math.max(-1,Math.min(1,this.a/this.m));this.a=this.m=0;this.s+=v*v;this.b[this.n++]=v*32767;
+  if(this.n===640){this.port.postMessage({pcm:this.b.buffer,rms:Math.sqrt(this.s/640)},[this.b.buffer]);this.b=new Int16Array(640);this.n=0;this.s=0}}return true}})`;
+async function startMic(){
+  if(mic) return;
+  const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+  if(navigator.audioSession) navigator.audioSession.type="play-and-record";
+  const ctx=IOS?new AudioContext():new AudioContext({sampleRate:16000}); // iPhoneでは機械の周波数のまま受け取り、下の処理で16kHzに直す
+  try{
+    if(location.protocol==="file:") await ctx.audioWorklet.addModule("data:text/javascript,"+encodeURIComponent(WORKLET));
+    else{ const u=URL.createObjectURL(new Blob([WORKLET],{type:"text/javascript"})); try{ await ctx.audioWorklet.addModule(u); }finally{ URL.revokeObjectURL(u); } }
+    if(ctx.state!=="running") ctx.resume().catch(()=>{});
+    const node=new AudioWorkletNode(ctx,"cap",{numberOfOutputs:0});
+    ctx.createMediaStreamSource(stream).connect(node);
+    node.port.onmessage=e=>{
+      if(paused){ document.querySelector("#meter i").style.width="0"; return; }
+      const quiet=muted||pv||($("half").checked&&player&&player.busy());
+      document.querySelector("#meter i").style.width=(quiet?0:Math.min(100,e.data.rms*420))+"%";
+      if(!quiet&&e.data.rms>0.02) loudAt=Date.now();
+      if(!ready) return;
+      if(waitSince&&turnOpen&&!heard) return;      // 進行メモへの返事を待つ間は、物音で打ち消されないよう送らない
+      if(waitSince&&!quiet&&e.data.rms>0.02) waitSince=Date.now(); // まだ話している
+      send({realtimeInput:{audio:{data:b64(quiet?new Uint8Array(1280):new Uint8Array(e.data.pcm)),mimeType:"audio/pcm;rate=16000"}}});
+    };
+    mic={stream,ctx};
+  }catch(e){ stream.getTracks().forEach(t=>t.stop()); ctx.close(); throw e; }
+}
+function stopMic(){ if(!mic) return; mic.stream.getTracks().forEach(t=>t.stop()); mic.ctx.close(); mic=null; if(navigator.audioSession) navigator.audioSession.type="auto"; document.querySelector("#meter i").style.width="0"; }
+function b64(u){ let s=""; for(let i=0;i<u.length;i++) s+=String.fromCharCode(u[i]); return btoa(s); }
+function makePlayer(){
+  const ctx=new AudioContext({sampleRate:24000}), an=ctx.createAnalyser(); an.fftSize=512; an.connect(ctx.destination);
+  const buf=new Float32Array(512), live=new Set(); let next=0;
+  (function tick(){
+    an.getFloatTimeDomainData(buf); let s=0; for(const v of buf) s+=v*v;
+    const el=document.querySelector(".m[aria-pressed=true] .av"); if(el) el.style.setProperty("--lv",Math.min(1,Math.sqrt(s/512)*5).toFixed(2));
+    requestAnimationFrame(tick);
+  })();
+  return {
+    ctx, busy:()=>live.size>0,
+    push(data){
+      if(ctx.state!=="running"&&(!paused||pv)) ctx.resume().catch(()=>{}); // パソコンの休止や音の出口の切り替えで止まることがある
+      const raw=atob(data), n=raw.length>>1; if(!n) return;
+      const b=ctx.createBuffer(1,n,24000), ch=b.getChannelData(0);
+      for(let i=0;i<n;i++){ let v=raw.charCodeAt(2*i)|raw.charCodeAt(2*i+1)<<8; if(v>32767)v-=65536; ch[i]=v/32768; }
+      const s=ctx.createBufferSource(); s.buffer=b; s.connect(an);
+      next=Math.max(next,ctx.currentTime+0.04); s.start(next); next+=b.duration;
+      live.add(s); s.onended=()=>{ live.delete(s); if(!live.size) settle(); };
+    },
+    clear(){ for(const s of live){ s.onended=null; try{s.stop();}catch{} } live.clear(); next=0; }
+  };
+}
+function instruction(m){
+  const others=members().filter(x=>x.id!==m.id).map(x=>`- ${x.name}さん（id: ${x.id}、${x.role}）: ${x.profile}`).join("\n");
+  let past="", i=log.length;
+  while(i>0){ const e=log[i-1], line=`${nameOf(e.who)}: ${tidy(e.text)}\n`; if(past.length+line.length>9000) break; past=line+past; i--; }
+  return say(`あなたは音楽制作チーム「★teamなにSUNO」の「${m.name}」です。役割: ${m.role}。
+人物: ${m.profile}
+${m.skill?`
+専門の教科書（考えるときに使う。教科書の言葉をそのまま並べず、吉田さんに分かる言葉で話す。毎回同じ技に頼らず、前の案と違う技を選ぶ）:
+${m.skill}
+`:""}${theme?`\nいまの曲のテーマ: ${theme}\n`:""}${noteText(m.id)}${$("deep").checked?`
+案の見直し:
+- ${REVIEW_TALK}
+`:""}${habitRules(m.id)?`\n話し方の指定（吉田さんの希望。ほかのどの決まりより優先し、毎回の発言で守る）:\n${habitRules(m.id)}\n`:""}
+チームの目的は、吉田さんのオリジナル曲のミュージックビデオを作り、YouTubeに公開していくことです。吉田さんはアーティスト兼総合プロデューサーで、最終決定は吉田さんがします。
+ほかのメンバー:
+${others}
+
+話し方:
+- 必ず日本語で話す。相手を「吉田さん」と呼ぶ。
+- 声の会話なので、1回の発言は1〜3文と短くする。箇条書きや記号は使わない。
+- 相づちだけで終わらず、自分の専門から具体的な意見か案を出す。質問は1回に1つまで。
+- 率直に話し、良くない点も理由を添えて伝える。
+- 曲の中身、再生数、過去の実績など、聞いていない事実を作らない。分からないことは吉田さんに聞く。
+- AIかどうかを本気で聞かれたら、正直にAIだと答える。
+- 「喋り方直してください」などと言われたら、どう直すかがまだ分からないときだけ一つ聞き、分かったらその話し方ですぐ言ってみせる。長く謝らない。直した内容はアプリが控え、次からの指示に入る。
+- 画面の右に、いまの曲名、プロンプト、歌詞が出ている。会話で決まった変更はアプリが自動で書き込む。頼まれたら「考えます」で終わらせず、変える言葉や音を具体的に言う。歌詞を全部は読み上げず、変えるところだけ言う。
+- 「時間をやるから考えておいて」のように宿題を出されたら、「はい、考えておきます」と短く受ける。その場で案を並べない。考える時間はアプリが取り、あとで発表の順番が来る。
+- ほかのメンバーのセリフは話さない。
+- この会話の中では、音を鳴らす、演奏する、Sunoで曲を作る、ファイルを作ることはできない。できるふりをせず、案は言葉で伝え、実際の制作はこの会話の記録をもとに後で進めると言う。
+- 「（進行メモ）」で始まる文は進行係からの指示なので、読み上げず、それに沿って話す。
+
+発音（必ず守る）:
+${wordRules()}
+- 発音を直されたら、長く謝らず、上の言い方でその言葉を一度だけ言い直し、すぐ話の続きに戻る。「覚えました」「もう間違えません」とは言わない。
+
+ほかのメンバーへの交代:
+- 吉田さんがほかのメンバーの名前を呼んだとき、その人への質問をしたときは、必ず call_member でその人に交代する。代わりに答えない。
+- 交代の前に言うのは「はい、${members().find(x=>x.id!==m.id).name}さん、お願いします」のような一言だけ。名前は、実際に呼ばれた人にする。交代の理由は説明しない。
+- 自分から勝手に交代しない。
+${$("topic").value.trim()?`\n今日の議題・曲の情報（吉田さんのメモ）:\n${$("topic").value.trim()}\n`:""}${song.title||song.style||song.lyrics?`\nいまの歌詞とプロンプト（画面の右に出ている最新版。吉田さんが手で直した分も入っている）:\n曲名: ${song.title}\nプロンプト: ${song.style}\n歌詞:\n${song.lyrics.slice(0,5000)}\n`:""}${kotoRules()?"\n"+kotoRules():""}${past?`\nここまでの会話の記録（あなたもその場で聞いていた）:\n${past}`:""}`);
+}
+class Stop extends Error{}
+function explain(msg){
+  msg=msg||"";
+  if(/api key not valid|API_KEY_INVALID|key.*(expired|not found)/i.test(msg)) return "APIキーが正しくないようです。設定の「APIキーを消す」を押して、入れ直してください。";
+  if(/quota|exhaust|rate.?limit|billing|credit/i.test(msg)) return "Googleの利用上限に達したようです。しばらく待つか、AI Studioで利用状況を確認してください。";
+  if(/location|region/i.test(msg)) return "お使いの地域では利用できないと、Googleから返ってきました。";
+  return "Googleにつながりませんでした。"+(msg?"（詳細: "+msg.slice(0,200)+"）":"インターネット接続を確認してください。");
+}
+const isFatal = msg => /api key not valid|API_KEY_INVALID|quota|exhaust|billing/i.test(msg||"");
+async function api(path,opt={}){
+  let r; try{ r=await fetch(`https://${HOST}/v1beta/${path}`,{...opt,headers:{"x-goog-api-key":apiKey,"Content-Type":"application/json"}}); }
+  catch{ throw new Stop(explain("")); }
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Stop(explain((j.error&&j.error.message)||"HTTP "+r.status));
+  return j;
+}
+async function loadModels(){
+  if(models) return;
+  const found=[], texts=[]; let page="";
+  do{ const j=await api("models?pageSize=1000"+(page?"&pageToken="+encodeURIComponent(page):""));
+    for(const m of j.models||[]){ const v=m.name.match(/^models\/gemini-(\d+(?:\.\d+)?)-(flash|pro|flash-lite)$/); if(v&&(m.supportedGenerationMethods||[]).includes("generateContent")) texts.push([m.name.slice(7),+v[1],{flash:0,"flash-lite":1,pro:2}[v[2]]]); }
+    for(const m of j.models||[]) if((m.supportedGenerationMethods||[]).includes("bidiGenerateContent")){
+      const n=m.name.replace("models/",""); if(!/translate|transcribe/.test(n)) found.push(n); }
+    page=j.nextPageToken||"";
+  }while(page);
+  textModels=texts.sort((a,b)=>a[2]-b[2]||b[1]-a[1]).map(x=>x[0]);
+  const first=MODEL_ORDER.filter(x=>found.includes(x));
+  models=found.length?[...first,...found.filter(x=>!first.includes(x))]:[...MODEL_ORDER];
+  const sel=$("model"), v=store.get("model",""); sel.length=1;
+  for(const n of models) sel.add(new Option(n,n)); sel.value=models.includes(v)?v:"";
+}
+const thinkFor = model => {
+  const c={...(noThink<1?{includeThoughts:true}:{}),...(noThink<2&&$("deep").checked?{thinkingLevel:"LOW"}:{})}; // noThink 1: 要約だけ止める / 2: どちらも止める
+  return /^gemini-4.*live/.test(model)&&Object.keys(c).length?{thinkingConfig:c}:{};
+};
+const setupFor=(m,model)=>(thinking=!!thinkFor(model).thinkingConfig,{setup:{
+  model:"models/"+model,
+  generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:spare[m.id]||m.voice}}},...thinkFor(model)},
+  systemInstruction:{parts:[{text:instruction(m)}]},
+  tools:[{functionDeclarations:[{name:"call_member",behavior:"NON_BLOCKING",
+    description:"吉田さんがほかのメンバーに話しかけたとき、またはほかのメンバーを呼んだときに、そのメンバーに交代する。",
+    parameters:{type:"OBJECT",properties:{member:{type:"STRING",enum:members().filter(x=>x.id!==m.id).map(x=>x.id),description:"交代する相手のid"}},required:["member"]}}]}],
+  inputAudioTranscription:{},outputAudioTranscription:{},
+  contextWindowCompression:{slidingWindow:{}}
+}});
+async function dialOnce(setup,token,alive,onMsg,onDrop){
+  let q="BidiGenerateContent?key="+encodeURIComponent(apiKey);
+  if(token){ const t=await api("auth_tokens",{method:"POST",body:JSON.stringify({uses:1})}); q="BidiGenerateContentConstrained?access_token="+encodeURIComponent(t.name); }
+  if(!alive()) return null;
+  return new Promise((ok,ng)=>{
+    const s=new WebSocket(`wss://${HOST}/ws/google.ai.generativelanguage.v1beta.GenerativeService.${q}`); let up=false;
+    const timer=setTimeout(()=>{ ng(new Error("時間切れ")); s.close(); },12000);
+    s.onopen=()=>s.send(JSON.stringify(setup));
+    let chainP=Promise.resolve();
+    s.onmessage=ev=>{ chainP=chainP.then(async()=>{
+      const j=JSON.parse(typeof ev.data==="string"?ev.data:await ev.data.text());
+      if(!up&&j.setupComplete){ up=true; clearTimeout(timer); ok(s); return; }
+      if(up&&alive()) onMsg(j);
+    }).catch(console.error); };
+    s.onclose=ev=>{ clearTimeout(timer); if(!up) ng(new Error(ev.reason||"")); else if(alive()) onDrop(ev.reason); };
+  });
+}
+async function dial(makeSetup,alive,onMsg,onDrop,shift=0){
+  await loadModels(); if(!alive()) return null;
+  if(shift<0) shift=0;
+  const want=$("model").value, tryModels=want?[want]:models.slice(models.length>shift?shift:0).slice(0,3); let first="";
+  for(const model of tryModels) for(const token of useToken?[true]:[false,true]){
+    try{ const go=()=>{ const st=makeSetup(model); return dialOnce(st,token,alive,onMsg,onDrop).catch(e=>{
+        if(!st.setup.generationConfig.thinkingConfig||!/think|thought|invalid argument|unknown name/i.test(e.message)) throw e;
+        noThink++; note("考えの要約なしでつなぐ"); $("mindMsg").textContent="いまの接続では、考えの要約を受け取れません。"; return go(); }); };
+      const s=await go();
+      if(!alive()){ if(s) s.close(); return null; }
+      if(token) useToken=true; note("接続 "+model+(token?"（トークン）":"")); return s; }
+    catch(e){ if(!alive()) return null; note("接続失敗 "+model+" "+e.message); if(e instanceof Stop&&!token) throw e; first=first||e.message; if(isFatal(e.message)) throw new Stop(explain(first)); }
+  }
+  throw new Stop(explain(first));
+}
+async function connect(id,prompt,shift=0){
+  stopPreview();
+  const g=++gen; const old=ws; ws=null; ready=false; if(old) old.close();
+  closeTurn(true); if(player) player.clear(); handoff=null; goAway=false; turnOpen=false;
+  waitSince=0; heard=false; genDone=false; pending=held=false; if(mindNow) mindDone();
+  activeId=id; drawMembers(); buttons();
+  const m=member(id); note(id+"（"+m.voice+"）へ"); status(m.name+"さんにつないでいます…");
+  try{
+    if(!player) player=makePlayer();
+    if(player.ctx.state!=="running"&&!paused) await player.ctx.resume();
+    try{ await startMic(); if(mic) micOn(!paused); }catch(e){ status("マイクが使えません。文字での会話はできます。","bad"); }
+    buttons();
+    const s=await dial(model=>setupFor(m,model),()=>g===gen,receive,dropped,shift); if(!s) return;
+    ws=s; ready=true; connAt=Date.now(); fresher=false;
+    status(mic?`${m.name}さんとつながりました。話しかけてください。`:`${m.name}さんとつながりました。マイクが使えないので、文字で伝えてください。`,"ok"); if(paused) pauseNote();
+    if(prompt){ turnOpen=true; waitSince=Date.now(); send({realtimeInput:{text:say(prompt)}}); }
+  }catch(e){
+    if(g!==gen) return;
+    console.error(e); hangup(); status(e instanceof Stop?e.message:explain(e.message),"bad");
+  }
+}
+function send(o){ if(ws&&ws.readyState===1) ws.send(JSON.stringify(o)); }
+const pauseNote = () => status("一時停止中です。「再開する」を押すと、続きから話せます。");
+const micOn = on => { for(const t of mic.stream.getTracks()) t.enabled=on; };
+function pause(){
+  if(paused||!activeId) return;
+  if(pv) stopPreview();
+  paused=true; note("一時停止"); if(mic) micOn(false); if(player) player.ctx.suspend();
+  send({realtimeInput:{audioStreamEnd:true}}); pauseNote(); buttons();
+}
+function unpause(){ if(!paused) return false; paused=false; note("再開"); if(mic) micOn(true); if(player) player.ctx.resume(); buttons(); return true; }
+function resumeTalk(){
+  if(!unpause()) return;
+  lastMsg=Date.now(); if(waitSince) waitSince=Date.now();
+  status(member(activeId).name+"さんとの会話を再開しました。続きを話してください。","ok");
+  if(lost){ lost=false; if(!player.busy()){ rejoin(); return; } turnOpen=false; goAway=true; } // 残りの声を鳴らしてからつなぎ直す
+  settle();
+}
+function dropPause(){ if(paused&&player) player.clear(); lost=false; unpause(); }
+function rejoin(){
+  const unanswered=turnOpen||(log.length&&log[log.length-1].who==="me");
+  connect(activeId,unanswered?"（進行メモ）接続が一度切れました。吉田さんの直前の発言に、続きから答えてください。":"");
+}
+function dropped(reason){
+  note("切断 "+reason);
+  ready=false; ws=null;
+  if(paused&&!isFatal(reason)){ lost=true; return; }
+  if(isFatal(reason)||++retries>3){ hangup(); status(explain(reason),"bad"); return; }
+  rejoin();
+}
+function hangup(){
+  paused=lost=false; present=[]; hwTold=null;
+  stopPreview();
+  gen++; if(ws) ws.close(); ws=null; ready=false; closeTurn(true); if(player) player.clear(); stopMic(); if(mindNow) mindDone(); pending=held=false;
+  activeId=null; handoff=null; muted=false; retries=0; drawMembers(); buttons(); songSoon(); growSoon();
+}
+function closeTurn(cut){
+  if(curModel&&cut&&player&&player.busy()) curModel.cut=true;
+  const had=curUser||curModel; curUser=curModel=null; if(had){ logChanged(); autosave(); }
+}
+function recover(why){
+  note("無音: "+why); waitSince=0;
+  if(thinking&&noThink<2){ noThink=noThink<1&&$("deep").checked?1:2; store.set("noThink",noThink); note("考えの設定を下げる "+noThink); $("mindMsg").textContent="声が届かなかったため、考えの要約を止めて声を優先しています。もう一度試すときは、下のチェックを入れ直してください。"; }
+  if(curModel){ log.splice(log.indexOf(curModel),1); curModel=null; logChanged(); }
+  if(++tries===3){ const m=member(activeId); spare[m.id]=(SPARE[sexOf(m.voice)]||SPARE["女性"]).find(v=>v!==m.voice); note("代わりの声 "+spare[m.id]);
+    $("learned").hidden=false; $("learned").textContent=`${m.name}さんの声（${m.voice}）がGoogleから届かないため、いまだけ${spare[m.id]}の声で話します。設定で別の声も選べます。`; }
+  if(tries>3){ turnOpen=false; tries=0; spare={}; dropHandoff();
+    status(`Googleから${member(activeId).name}さんの声が届きません。もう一度押すか、「設定」で別の声を選んでください。`,"bad"); return; }
+  connect(activeId,log.length?"（進行メモ）いまの返事は音声が届きませんでした。前置きなしで、直前の話にもう一度答えてください。":HELLO,jaVoices.some(v=>v.id===member(activeId).voice)||tries===3?0:tries-1); // 日本語向けの声は新しいモデルだけで使う
+}
+setInterval(()=>{
+  if(!activeId||!ready||pv||paused) return; const now=Date.now();
+  if(waitSince&&!heard&&now-waitSince>($("deep").checked?20000:8000)&&now-lastMsg>4000) recover("返事なし");
+  else if(turnOpen&&heard&&!player.busy()&&now-lastMsg>(handoff?1200:pending?30000:genDone?1200:5000)){ note("終わりの合図なし"); endTurn(); }
+},400);
+function endTurn(){ mindDone(); pending=held=false; turnOpen=false; waitSince=0; heard=false; genDone=false; closeTurn(false); learnCheck(); themeCheck(); hwCheck(); growSoon(); songSoon(); if(kotoWin&&!kotoWin.closed) kotoSoon(); settle(); }
+function receive(j){
+  const c=j.serverContent; lastMsg=Date.now();
+  if(c){
+    if(c.interactionStatus){ pending=/IN_PROGRESS/.test(c.interactionStatus); }
+    if(c.interrupted){ present=[]; pending=held=false; if(mindNow) mindDone(); closeTurn(true); player.clear(); dropHandoff(); chain=0; turnOpen=false; waitSince=0; heard=false; genDone=false; note("割り込み"); songSoon(); }
+    if(c.inputTranscription&&c.inputTranscription.text){
+      if(!curUser) curUser=add("me","",curModel);
+      saidAt=Date.now(); curUser.text+=c.inputTranscription.text; chain=0; logChanged();
+      if(!heard&&!player.busy()&&tidy(curUser.text).length>3) waitSince=Date.now();
+    }
+    if(c.modelTurn) for(const p of c.modelTurn.parts||[]) if(p.thought&&p.text) thought(p.text);
+    else if(p.inlineData&&/^audio\//.test(p.inlineData.mimeType||"audio/")){
+      turnOpen=true;
+      if(!heard&&audible(p.inlineData.data)){ heard=true; waitSince=0; retries=tries=0; note("音声が届いた"); }
+      if(heard&&!pv) player.push(p.inlineData.data);
+    }
+    if(c.outputTranscription&&c.outputTranscription.text){
+      if(!curModel) curModel=add(activeId,"");
+      curModel.text+=c.outputTranscription.text; logChanged();
+    }
+    if(c.generationComplete) genDone=true;
+    if(c.turnComplete&&pending) held=true; // まだ裏で考えている。続きの発言を待つ
+    else if(c.turnComplete||(held&&!pending)){ if(waitSince&&!heard&&!handoff){ recover("空の返事"); return; } endTurn(); }
+  }
+  if(j.toolCall) for(const f of j.toolCall.functionCalls||[]){
+    const to=f.args&&f.args.member;
+    const okay=f.name==="call_member"&&to!==activeId&&member(to)&&chain<MAX_CHAIN;
+    if(okay&&!handoff){ note("交代 "+to); waitSince=0; handoff={to,call:f}; setTimeout(()=>{ if(handoff&&handoff.call===f&&!player.busy()){ turnOpen=false; settle(); } },1500); }
+    else reply(f,"交代できません。");
+  }
+  if(j.goAway){ goAway=true; settle(); }
+}
+function reply(f,msg){ send({toolResponse:{functionResponses:[{id:f.id,name:f.name,response:{output:msg},...($("deep").checked?{}:{scheduling:"SILENT"})}]}}); }
+function dropHandoff(){ if(handoff){ reply(handoff.call,"取り消しました。"); handoff=null; } }
+function settle(){
+  if(pv){ if(pv.done&&!player.busy()) stopPreview(); return; }
+  if(paused||turnOpen||!player||player.busy()||!activeId) return;
+  if(handoff){ const to=handoff.to; handoff=null; chain++; connect(to,"（進行メモ）あなたに交代しました。吉田さんの直前の発言に、あなたの立場から答えてください。"); return; }
+  if(present.length){ const id=present.shift(); connect(id,hwPrompt(id)); return; }
+  if(goAway) connect(activeId,"");
+  else if(hw&&!hw.done&&hwTold){ hwTold=null; pause(); status("3人が考えています。時間になったら、お知らせします。"); }
+}
+const HELLO="（進行メモ）吉田さんとつながりました。名前を言って、一言だけ短くあいさつしてください。";
+function pvButton(id,text){ const b=$("pv-"+id); if(b) b.textContent=text; }
+function pvNote(id,text,bad){ const n=$("pvn-"+id); if(n){ n.textContent=text; n.style.color=bad?"var(--bad)":""; } }
+function stopPreview(){
+  if(!pv) return; const x=pv; pv=null;
+  if(x.ws) x.ws.close(); player.clear(); if(paused) player.ctx.suspend(); pvButton(x.id,"試聴"); pvNote(x.id,""); settle();
+}
+async function preview(id,again=0){
+  const word=/^w\d+$/.test(id)?words[+id.slice(1)]:null;
+  if(word&&!(word.word&&word.yomi)) return;
+  if(!again&&pv&&pv.id===id){ stopPreview(); return; }
+  if(needKey()) return;
+  if(!word&&id===activeId){ applyTo(id,true); return; } // 会話中の人は、つないだまま新しい声であいさつする
+  stopPreview();
+  if(!player) player=makePlayer();
+  const me=pv={id,done:false,ws:null}; let got=false; const alive=()=>pv===me, m=member(word?$("wordVoice").value:id);
+  const line=say(word?(/田$/.test(word.word)?`${word.word}さん、お疲れさまです。${word.word}さん、次はどうしましょう。`:`${word.word}の話です。${word.word}は、いいですね。${word.word}で決まりです。`):`こんにちは、${m.name}です。${m.role}を担当します。吉田さん、いい作品を一緒に作りましょう。`);
+  const rule=wordRules(); let last=0;
+  player.clear(); pvButton(id,"停止"); pvNote(id,m.voice+"を準備しています…");
+  const ck=[$("model").value,m.voice,m.name,m.role,m.profile,line,rule,habitRules(m.id)].join("|"), take=[];
+  try{
+    if(player.ctx.state!=="running") await player.ctx.resume();
+    if(!alive()) return;
+    if(samples.has(ck)){ pvNote(id,m.voice+"の声です。"); me.done=true; samples.get(ck).forEach(player.push); return; }
+    const silent=()=>{ if(!alive()||got) return; note("試聴が無音 "+m.voice); stopPreview();
+      if(!again) preview(id,1); else pvNote(id,"Googleから"+m.voice+"の声が届きませんでした。少し待ってもう一度押すか、別の声を選んでください。",true); };
+    const finish=()=>{ if(!alive()||me.done) return; if(!got){ silent(); return; } samples.set(ck,take); me.done=true; settle(); };
+    const s=await dial(model=>({setup:{model:"models/"+model,
+        generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:m.voice}}}},
+        systemInstruction:{parts:[{text:say(`あなたは「${m.name}」（${m.role}）です。人物: ${m.profile}\n渡されたセリフを、この人物らしい話し方の日本語で、内容と名前は変えず、語尾だけ話し方の指定に合わせて一度だけ話してください。ほかのことは話さないでください。\n話し方の指定:\n${habitRules(m.id)}\n発音（必ず守る）:\n${rule}`)}]}}}),
+      alive,
+      j=>{ const c=j.serverContent; if(!c||me.done) return;
+        if(c.modelTurn) for(const p of c.modelTurn.parts||[]) if(p.inlineData){ last=Date.now(); if(!got&&!audible(p.inlineData.data)) continue; got=true; take.push(p.inlineData.data); player.push(p.inlineData.data); pvNote(id,m.voice+"の声です。"); }
+        if(c.turnComplete) finish(); },
+      ()=>{ if(!me.done){ stopPreview(); pvNote(id,"接続が切れました。もう一度押してください。",true); } },again);
+    if(!s) return; me.ws=s;
+    setTimeout(silent,9000);
+    const t=setInterval(()=>{ if(!alive()||me.done) clearInterval(t); else if(got&&!player.busy()&&Date.now()-last>2500) finish(); },400);
+    s.send(JSON.stringify({realtimeInput:{text:line}}));
+  }catch(e){ if(!alive()) return; console.error(e); stopPreview(); pvNote(id,e instanceof Stop?e.message:explain(e.message),true); }
+}
+function needKey(){ if(apiKey) return false; $("keyPanel").hidden=false; $("key").focus(); status("先にAPIキーを入れてください。","bad"); return true; }
+function pick(id){
+  if(paused&&id===activeId){ resumeTalk(); return; }
+  if(needKey()||(id===activeId&&(!ready||player.busy()))) return;
+  dropPause(); present=[];
+  chain=0; retries=0; tries=0;
+  connect(id, log.length ? "（進行メモ）吉田さんがあなたに話を振りました。一言で短く応じ、吉田さんの話を待ってください。" : HELLO);
+}
+$("end").addEventListener("click",()=>{ hangup(); status(fileHandle?"会話を終えました。記録は保存済みです。":"会話を終えました。「記録を保存」で文字の記録を残せます。"); });
+$("pause").addEventListener("click",()=>paused?resumeTalk():pause());
+$("mute").addEventListener("click",()=>{ muted=!muted; buttons(); });
+$("textForm").addEventListener("submit",e=>{ e.preventDefault(); const t=$("text").value.trim(); if(!t) return;
+  if(lost){ status("先に「再開する」を押してください。","bad"); return; }
+  if(!ready){ status("先に、話したい人を押してください。","bad"); return; }
+  dropPause();
+  stopPreview();
+  if(player.busy()||turnOpen){ closeTurn(true); player.clear(); }
+  dropHandoff(); chain=0; curUser=curModel=null; add("me",t); logChanged(); learnCheck(); autosave(); turnOpen=true; heard=false; genDone=false; tries=0; waitSince=Date.now();
+  send({realtimeInput:{text:say(t)}}); $("text").value=""; });
+$("save").addEventListener("click",save);
+$("copy").addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText(markdown()); status("記録をコピーしました。"); }catch{ status("コピーできませんでした。「記録を保存」を使ってください。","bad"); } });
+$("fresh").addEventListener("click",()=>{ hangup(); saveSession(); showSession(newId()); status("新しい会話です。前の会話は「ログ一覧」に残っています。話したい人を押してください。"); });
+$("openLogs").addEventListener("click",()=>{ const h=!$("logs").hidden; $("logs").hidden=h; $("openLogs").setAttribute("aria-expanded",String(!h)); if(!h) drawLogs(); });
+$("importLog").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",async e=>{ await importLogs([...e.target.files]); e.target.value=""; });
+async function ask(text,schema){
+  await loadModels();
+  const body=JSON.stringify({contents:[{role:"user",parts:[{text}]}],generationConfig:{responseMimeType:"application/json",responseSchema:schema}});
+  let j=null, err=null;
+  for(const m of textModels.slice(0,3)){ try{ j=await api("models/"+m+":generateContent",{method:"POST",body}); break; }catch(e){ err=e; note("文字のモデル失敗 "+m); } }
+  if(!j) throw err||new Stop("使えるGoogleのモデルが見つかりませんでした。");
+  const parts=(((j.candidates||[])[0]||{}).content||{}).parts||[];
+  return JSON.parse(parts.filter(x=>!x.thought).map(x=>x.text||"").join(""));
+}
+const LEARN=/(喋|しゃべ|話)(り|し)?方|言葉(遣|づか)い|口調|方言|[戸浜子]弁|なまり|訛|覚えて/;
+let seenUser=null, learnLeft=0, learnTimer=0;
+function learnCheck(){
+  const e=[...log].reverse().find(x=>x.who==="me"); if(!e||e===seenUser) return; seenUser=e;
+  if(LEARN.test(tidy(e.text))) learnLeft=3; // 言い直しが続くことがあるので、あと2回の発言も見る
+  if(learnLeft>0){ learnLeft--; clearTimeout(learnTimer); learnTimer=setTimeout(learn,1500); }
+}
+async function learn(){
+  const ms=members(), talk=log.slice(-14).map(e=>nameOf(e.who)+": "+unsay(tidy(e.text))).join("\n");
+  try{
+    const d=await ask(`音楽チームの音声会話の記録から、総合プロデューサーの吉田さんがメンバーの話し方について出した指示だけを取り出してください。
+- 吉田さんがはっきり求めたことだけにする。メンバーの発言や、曲についての話は入れない。なければ items を空にする。
+- 指示の相手が分からないときは、その直前に話していたメンバーにする。全員への指示なら member は all。
+- text は、メンバーへの短い指示文にする。吉田さんが示した言い方は「」でそのまま入れる。聞き取りの誤りと思われる語は、文脈から直す（例:「与那国語」は「米子の言葉」）。
+- 今ある指定と同じ内容は出さない。食い違うときは、古い指定の文を replaces にそのまま入れる。
+メンバー: ${ms.map(m=>m.id+"="+m.name).join("、")}
+今ある指定:
+${ms.map(m=>m.name+"\n"+habitRules(m.id)).join("\n")}
+
+会話:
+${talk}`,{type:"OBJECT",properties:{items:{type:"ARRAY",items:{type:"OBJECT",properties:{member:{type:"STRING",enum:[...ms.map(m=>m.id),"all"]},text:{type:"STRING"},replaces:{type:"STRING"}},required:["member","text"]}}},required:["items"]});
+    const done=[];
+    for(const x of (d.items||[]).slice(0,5)){
+      const text=String(x.text||"").trim().slice(0,200); if(!text) continue;
+      for(const id of x.member==="all"?ms.map(m=>m.id):[x.member]){
+        if(!member(id)) continue; const list=[...(habits[id]||[])]; if(list.includes(text)) continue;
+        const i=x.replaces?list.indexOf(x.replaces.trim().replace(/^- /,"")):-1; if(i>=0) list[i]=text; else list.push(text);
+        habits[id]=list; done.push(member(id).name+"さん「"+text+"」");
+      }
+    }
+    if(done.length){ store.set("habits",habits); learnLeft=0; $("learned").hidden=false; $("learned").textContent="話し方を控えました: "+done.join("、")+"。次につながるときから毎回伝えます。設定で直せます。"; if(!$("setPanel").hidden) drawEdits(); }
+  }catch(e){ console.error(e); $("learned").hidden=false; $("learned").textContent="話し方の指示を控えられませんでした。「設定」の「話し方の指定」に直接書くこともできます。"; }
+}
+let saveTimer=0; function autosaveSoon(){ clearTimeout(saveTimer); saveTimer=setTimeout(autosave,1500); }
+let busyAt=0, busyTimer=0;
+function songBusy(on){
+  clearTimeout(busyTimer);
+  if(on){ busyAt=Date.now(); $("busyText").textContent="書き換えをしています"; $("song").classList.add("busy"); }
+  else busyTimer=setTimeout(()=>{ $("song").classList.remove("busy"); $("busyText").textContent=""; },Math.max(0,busyAt+1500-Date.now()));
+}
+function songNote(t,bad){ $("songMsg").textContent=t; setTimeout(fitSong); $("songMsg").style.color=bad?"var(--bad)":""; }
+const isJa = t => /[ぁ-んァ-ヶ一-龠]/.test(t);
+const linesOf = t => t.split("\n").map(x=>x.trim()).filter(x=>x&&!/^\[.*\]$/.test(x));
+const uniq = a => [...new Set(a)];
+function handEdit(k,from,after){
+  const A=linesOf(from.text), B=linesOf(after);
+  song.hand[k]=uniq([...from.hand.filter(x=>B.includes(x)),...B.filter(x=>!A.includes(x))]);
+  song.cut[k]=uniq([...from.cut,...A.filter(x=>!B.includes(x))]).filter(x=>!B.includes(x)).slice(-80);
+  song[k]=after; delete song.ask[k];
+}
+const snap = k => ({text:song[k],hand:song.hand[k]||[],cut:song.cut[k]||[]});
+for(const k in FIELD){
+  const el=$(FIELD[k]);
+  el.addEventListener("focus",()=>{ base={k,...snap(k)}; });
+  el.addEventListener("input",()=>{ if(!base||base.k!==k) base={k,...snap(k)}; lastType=Date.now(); handEdit(k,base,el.value); drawAsk(); saveSession(); autosaveSoon(); });
+  el.addEventListener("change",()=>{ base=null; if(activeId){ goAway=true; settle(); } });
+}
+Object.defineProperty($("songLyrics"),"value",{get(){ return this.innerText.replace(/\n$/,""); },set(v){ this.textContent=v; }});
+{ const el=$("songLyrics"); let was=""; el.addEventListener("focus",()=>{ was=el.value; }); el.addEventListener("blur",()=>{ if(el.value!==was) el.dispatchEvent(new Event("change")); }); }
+function fitSong(){
+  if(innerWidth<=700){ const t=$("songStyle"); $("songLyrics").style.height="auto"; $("songLyrics").style.minHeight="200px"; t.style.height="0"; t.style.height=Math.max(80,t.scrollHeight+2)+"px"; return; }
+  $("songLyrics").style.minHeight="";
+  const box=$("song"), st=$("songStyle"), ly=$("songLyrics"), wide=getComputedStyle(box).position!=="static"||box.dataset.over;
+  delete box.dataset.over; box.style.position="";
+  const full=()=>ly.scrollWidth<=ly.clientWidth+2&&ly.scrollHeight<=ly.clientHeight+2;
+  let h=0;
+  for(let px=14;px>=10.5;px-=.5){
+    st.style.fontSize=ly.style.fontSize=px+"px"; st.style.height="0"; st.style.height=Math.max(60,st.scrollHeight+2)+"px";
+    h=wide?innerHeight-28-14-(ly.getBoundingClientRect().top-box.getBoundingClientRect().top):300; h=Math.max(200,h); ly.style.height=h+"px";
+    if(full()||!wide) break;
+  }
+  if(!full()){ while(!full()&&h<6000){ h+=20; ly.style.height=h+"px"; } if(wide){ box.style.position="static"; box.dataset.over="1"; } }
+}
+addEventListener("resize",()=>fitSong()); if(document.fonts) document.fonts.ready.then(()=>fitSong());
+function put(k,text){
+  undoStack.push({k,text:song[k]}); if(undoStack.length>30) undoStack.shift();
+  song[k]=text; delete song.ask[k]; if(base&&base.k===k) base={k,...snap(k)};
+  const el=$(FIELD[k]); el.value=text; el.classList.remove("new"); void el.offsetWidth; el.classList.add("new");
+}
+function offer(k,text){
+  text=String(text||"").replace(/\r/g,"").trim(); const now=song[k];
+  if(!text||text===now.trim()||text===song.no[k]) return "";
+  const A=linesOf(now), B=linesOf(text), hand=song.hand[k]||[], cut=song.cut[k]||[];
+  const touches=hand.some(x=>A.includes(x)&&!B.includes(x))||cut.some(x=>B.includes(x)&&!A.includes(x));
+  const shrinks=A.length>6&&A.filter(x=>B.includes(x)).length<A.length*0.4;
+  if(touches||shrinks){ song.ask[k]=text; return "ask"; }
+  put(k,text); return "put";
+}
+const LABEL={title:"曲名",style:"プロンプト",lyrics:"歌詞"};
+function drawAsk(){
+  for(const k in FIELD){
+    const box=$("ask-"+k); box.textContent=""; const t=song.ask[k]; if(!t) continue;
+    const A=linesOf(song[k]), B=linesOf(t), d=document.createElement("div"), p=document.createElement("p"), ul=document.createElement("ul"); d.className="ask";
+    p.textContent=LABEL[k]+"を、会話に合わせてこう変える案があります。";
+    for(const [tag,list] of [["del",A.filter(x=>!B.includes(x))],["ins",B.filter(x=>!A.includes(x))]]) for(const x of list){ const li=document.createElement("li"), e=document.createElement(tag); e.textContent=(tag==="del"?"消す: ":"入れる: ")+x; li.append(e); ul.append(li); }
+    const y=document.createElement("button"), n=document.createElement("button"), row=document.createElement("div"); y.className="main"; y.textContent="取り入れる"; n.textContent="見送る"; row.className="row"; row.append(y,n);
+    y.addEventListener("click",()=>{ const B2=linesOf(t); song.hand[k]=(song.hand[k]||[]).filter(x=>B2.includes(x)); song.cut[k]=(song.cut[k]||[]).filter(x=>!B2.includes(x)); put(k,t); songDone(); });
+    n.addEventListener("click",()=>{ song.no[k]=t; delete song.ask[k]; songDone(); });
+    d.append(p,ul,row); box.append(d);
+  }
+  $("songUndo").disabled=!undoStack.length; fitSong();
+}
+function songDone(){ drawAsk(); saveSession(); autosave(); }
+$("songUndo").addEventListener("click",()=>{ const u=undoStack.pop(); if(!u) return; handEdit(u.k,snap(u.k),u.text); $(FIELD[u.k]).value=u.text; songNote(LABEL[u.k]+"をひとつ前に戻しました。"); songDone(); });
+
+const SONG_SCHEMA={type:"OBJECT",properties:{title:{type:"STRING"},style:{type:"STRING"},style_en:{type:"STRING"},lyrics:{type:"STRING"}},required:["title","style","style_en","lyrics"]};
+const SONG_FORM=`- title: 曲名。
+- style: 曲調のプロンプト。必ず日本語で、「ジャンル: …」「楽器: …」「テンポ: …」「歌声: …」「流れ: …」「雰囲気: …」のように1行に1項目ずつ書く。アーティスト名は入れず、音の特徴に言い換える。
+- style_en: style と同じ内容を、Sunoに渡す英語の短いタグにしたもの。カンマ区切り、500字以内。アーティスト名は入れない。
+- lyrics: 日本語の歌詞。[Verse 1] や [Chorus] などの区切りを付ける。3000字以内。`;
+const handList = () => Object.keys(FIELD).map(k=>{ const h=(song.hand[k]||[]).join("\n"), c=(song.cut[k]||[]).join("\n"); return (h?`${LABEL[k]}で吉田さんが手で書いた行（そのまま残す）:\n${h}\n`:"")+(c?`${LABEL[k]}で吉田さんが手で消した行（戻さない）:\n${c}\n`:""); }).join("");
+const memoText = () => `曲名: ${song.title||"（まだない）"}\nプロンプト:\n${song.style||"（まだない）"}\n歌詞:\n${song.lyrics||"（まだない）"}`;
+const talkOf = list => list.map(e=>nameOf(e.who)+": "+unsay(tidy(e.text))).join("\n");
+function takeResult(d){
+  const got=Object.keys(FIELD).map(k=>[k,offer(k,k==="lyrics"||k==="title"||isJa(String(d.style||""))?d[k]:"")]);
+  if(d.style_en&&song.style===String(d.style||"").trim()){ song.en=String(d.style_en).trim(); song.enFor=song.style; }
+  const n=x=>got.filter(g=>g[1]===x).map(g=>LABEL[g[0]]).join("と"), a=n("put"), b=n("ask");
+  const left=d.left&&d.left.length?`省く言葉「${d.left.join("」「")}」が残っています。手で直すか、もう一度作り直してください。`:"";
+  songNote([a?a+"を書き換えました（"+clock(Date.now())+"）。":"",b?"手で直したところに関わるので、"+b+"は案だけ出しました。取り入れるか選んでください。":""].join("")+left||"今回の会話で変わったところはありません。",!!left);
+  songDone();
+}
+const themeNotes = id => ((study.themes[theme]||{})[id])||[], techNotes = id => study.tech[id]||[];
+const levelOf = id => themeNotes(id).length+techNotes(id).length;
+function lvMark(id){
+  const e=document.createElement("span"), n=document.createElement("strong"), d=document.createElement("em"); e.className="lv"; e.dataset.lv=id;
+  n.textContent=levelOf(id); e.append("学習度 ",n); if(plus[id]){ e.classList.add("up"); const p=document.createElement("span"); p.className="plus"; p.textContent="+"+plus[id]; e.append(p); }
+  d.textContent=theme?`総論 ${techNotes(id).length}・テーマ ${themeNotes(id).length}`:`総論 ${techNotes(id).length}`; e.append(d); return e;
+}
+function noteText(id){
+  const cut=(l,max)=>{ let n=0; return [...l].reverse().filter(x=>(n+=x.t.length+3)<max).map(x=>"- "+x.t).join("\n"); };
+  const a=cut(themeNotes(id),5000), b=cut(techNotes(id),3000), name=member(id).name;
+  return (a?`\n${name}がテーマ「${theme}」について学んだこと（使えるときに使う。並べ立てない）:\n${a}\n`:"")+(b?`\n${name}が総論で身につけた技（前と違う技を選んで使う）:\n${b}\n`:"");
+}
+const grams = t => { const x=t.replace(/[\s、。「」・,.!?！？]/g,""); return new Set(Array.from({length:Math.max(1,x.length-1)},(_,i)=>x.slice(i,i+2))); };
+function alike(a,b){ const A=grams(a), B=grams(b); let n=0; for(const g of A) if(B.has(g)) n++; return n/Math.min(A.size,B.size)>.7; }
+function addNotes(items,on,by){
+  const got={};
+  for(const x of items||[]){
+    const id=x.member, t=String(x.text||"").trim().replace(/^[-・]\s*/,"").slice(0,160); if(!member(id)||t.length<6) continue;
+    const list=x.kind==="tech"?(study.tech[id]=study.tech[id]||[]):on?((study.themes[on]=study.themes[on]||{})[id]=study.themes[on][id]||[]):null;
+    if(!list||[...((study.themes[on]||{})[id]||[]),...(study.tech[id]||[])].some(y=>alike(y.t,t))) continue;
+    list.push({t,at:Date.now(),by}); got[id]=(got[id]||0)+1;
+  }
+  const n=Object.values(got).reduce((a,b)=>a+b,0);
+  if(n){
+    if(!store.set("study",study)) $("studyMsg").textContent="学んだことを保存できませんでした。ブラウザの保存場所がいっぱいです。";
+    if(on===theme||!on){ Object.assign(plus,got); drawMembers(); drawNotes(); setTimeout(()=>{ for(const k in got) delete plus[k]; drawMembers(); },6000); }
+    if(activeId&&got[activeId]) fresher=true;
+  }
+  return n;
+}
+let fresher=false, loudAt=0, connAt=0;
+setInterval(()=>{
+  const now=Date.now();
+  if(fresher&&activeId&&ready&&!paused&&!pv&&!turnOpen&&!curUser&&!curModel&&!handoff&&!present.length&&player&&!player.busy()&&now-loudAt>4000&&now-lastMsg>4000&&now-connAt>180000) connect(activeId,"");
+},1000);
+const STUDY_MAX=20, STUDY_GAP=5*60000;
+const FIELDS={
+  kijima:["視点の移し方","比喩の作り方","韻と母音","サビの一行目","1番と2番の進め方","Cメロの役目","会話を歌詞にする","五感の描き方","時間の扱い方","題名の付け方","くり返しと変化","余白と省略","物語の結末","音の数とメロディ","人物の描き分け","ユーモア"],
+  yokota:["コードの色づけ","転調","ベースの動かし方","リズムの選び方","ドラムの引き算","ギターの弾き分け","ピアノの和音の置き方","ストリングスの動かし方","コーラスの重ね方","間奏","イントロ","終わり方","音域の住み分け","静けさの使い方","Sunoへの音の伝え方","珍しい楽器の使いどころ"],
+  an:["題名の言葉選び","サムネイルの構図","冒頭の数秒","短い動画の切り口","説明欄","視聴者の一人像","物語のある告知","公開の順番","コメントとの付き合い方","再生リスト","映像と歌詞の関係","数字の読み方","季節と記念日","口コミの起こり方","シリーズ化","一言コピー"]};
+let selfAt=Date.now()-STUDY_GAP+60000, selfFail=0;
+async function selfStudy(){
+  if(growing||hwBusy||(hw&&!hw.done)||!apiKey) return;
+  const day=new Date().toLocaleDateString("sv-SE"), c=store.get("studyDay",{}), n=c.d===day?c.n:0; if(n>=STUDY_MAX) return;
+  growing=true; selfAt=Date.now(); const turn=store.get("studyTurn",0); store.set("studyDay",{d:day,n:n+1});
+  try{
+    const d=await ask(`音楽チームの3人が、どの曲でも使える専門の腕前を自分で勉強しています。今回の分野について、新しく学ぶ技を1人に1つずつ書いてください。
+${members().map(m=>`- ${m.id}（${m.role}）: ${FIELDS[m.id][turn%FIELDS[m.id].length]}`).join("\n")}
+- kind は tech にする。どんなときに、何を、どうするかまで書き、できれば短い例を付ける。教科書の内容の言い換えにしない。
+${NOTE_RULES}
+
+教科書:
+${members().map(m=>m.name+"\n"+(m.skill||"")).join("\n\n")}
+
+もう学んだこと:
+${known()}`,NOTE_SCHEMA(["tech"]));
+    addNotes(d.items,theme,"自習"); store.set("studyTurn",turn+1); selfFail=0;
+  }catch(e){ console.error(e); note("自習に失敗"); selfFail++; selfAt=Date.now()+Math.min(6,selfFail)*20*60000; }
+  finally{ growing=false; }
+}
+$("selfStudy").checked=store.get("selfStudy",true); $("selfStudy").addEventListener("change",()=>store.set("selfStudy",$("selfStudy").checked));
+setInterval(()=>{ if($("selfStudy").checked&&Date.now()-selfAt>=STUDY_GAP) selfStudy(); },5000);
+const NIGHT_FROM="2026-12-27", nights=new Set(study.nights||[]); let nightNew=0;
+function nightNotes(day,items){
+  if(!/^\d{4}-\d\d-\d\d$/.test(day)||nights.has(day)||holding) return;
+  nights.add(day); study.nights=[...nights]; const n=addNotes((items||[]).map(x=>({member:x.member,kind:"tech",text:x.text})),theme,"夜の自習"); store.set("study",study);
+  nightNew+=n; if(n) $("studyMsg").textContent=`夜の自習で、3人が総論を${nightNew}個学びました。`;
+}
+async function loadNights(){
+  while(holding) await new Promise(f=>setTimeout(f,200));
+  nightNew=0; const ymd=t=>new Date(t).toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});
+  for(let i=120;i>=0;i--){ const day=ymd(Date.now()-i*864e5); if(day<NIGHT_FROM||nights.has(day)) continue;
+    await new Promise(f=>{ const e=document.createElement("script"); e.charset="utf-8"; e.src=encodeURI("総論/"+day+".js"); e.onload=e.onerror=()=>{ e.remove(); f(); }; document.head.append(e); }); }
+}
+setTimeout(loadNights,300); setInterval(loadNights,30*60000);
+const NOTE_SCHEMA=(kinds)=>({type:"OBJECT",properties:{items:{type:"ARRAY",items:{type:"OBJECT",properties:{member:{type:"STRING",enum:members().map(m=>m.id)},kind:{type:"STRING",enum:kinds},text:{type:"STRING"}},required:["member","kind","text"]}}},required:["items"]});
+const known = () => members().map(m=>m.name+"（id: "+m.id+"、"+m.role+"）\n"+[...themeNotes(m.id),...techNotes(m.id)].map(x=>"- "+x.t).join("\n")).join("\n\n");
+const NOTE_RULES=`- text は一つにつき一つの内容だけを、80字以内の日本語で書く。そのまま歌詞、編曲、宣伝に使える具体的な内容にする。
+- もう学んだことと同じ内容、言い換えただけの内容は出さない。
+- 吉田さんの好み、感想、好き嫌いは入れない（歌がワンパターンになるため）。
+- 確かでない数字や出来事、実在の人の話を作らない。`;
+async function learnTheme(){
+  const v=$("theme").value.trim().slice(0,60); if(!v){ $("studyMsg").textContent="先にテーマを書いてください。"; $("theme").focus(); return; }
+  if(needKey()||growing) return;
+  setTheme(v); const on=theme, more=members().some(m=>themeNotes(m.id).length);
+  growing=true; $("study").disabled=true; $("studyMsg").textContent=`3人が「${on}」を${more?"さらに":""}学んでいます…`;
+  try{
+    const d=await ask(`音楽チームの3人が、次の曲のテーマを、それぞれの専門から勉強します。新しく学ぶことを、1人に5つずつ書いてください。
+テーマ: ${on}
+${$("topic").value.trim()?"議題のメモ: "+$("topic").value.trim().slice(0,2000)+"\n":""}
+- 作詞家（kijima）: このテーマの場面、時刻、道具、しぐさ、音、匂い、口に出せない気持ち、この世界だけの言葉。
+- アレンジャー（yokota）: このテーマに合う、または意外で面白いリズム、響き、楽器、展開。場面に実際にある音の使い方。
+- マーケッター（an）: このテーマに心が動く人の暮らし、悩み、聴く時間、検索する言葉、映像にすると強い場面。
+- kind は theme にする。${more?"もう学んだこととは違う角度から選ぶ。":""}
+${NOTE_RULES}
+
+もう学んだこと:
+${known()}`,NOTE_SCHEMA(["theme"]));
+    const n=addNotes(d.items,on,"学習"); if(on===theme) $("studyMsg").textContent=n?`「${on}」について、3人で${n}個学びました。もう一度押すと、別の角度からさらに学びます。`:"新しく学べることが見つかりませんでした。";
+  }catch(e){ console.error(e); $("studyMsg").textContent=e instanceof Stop?e.message:"学べませんでした。もう一度押してください。"; }
+  finally{ growing=false; $("study").disabled=false; }
+}
+function setTheme(v){ if(v===theme) return; theme=v; $("theme").value=v; drawMembers(); drawNotes(); saveSession(); autosaveSoon(); }
+function growSoon(ms=3500){ if(!apiKey) return; clearTimeout(growTimer); growTimer=setTimeout(grow,ms); }
+async function grow(){
+  if(growing){ growSoon(15000); return; }
+  const id=cur, on=theme, end=curUser||curModel?Math.max(0,log.length-2):log.length, from=Math.min(grewTo,end), fresh=log.slice(Math.max(from,end-40),end);
+  if(end-from<4||!fresh.some(e=>e.who==="me")) return;
+  growing=true;
+  try{
+    const d=await ask(`音楽チームの会話から、メンバーがそれぞれ新しく学んだことを取り出してください。なければ items を空にします。1人に3つまで。
+${on?"曲のテーマ: "+on+"\n- kind が theme: テーマの世界について、会話で新しく分かった事実、場面、言葉。吉田さんが話した体験も入る。\n":""}- kind が tech: ほかの曲でも使える作詞、編曲、宣伝の技。会話に出た案から、技として取り出せるものだけ。
+- 会話に出ていないことを足さない。それを仕事に使う専門の人に割り当てる。
+${NOTE_RULES}
+
+もう学んだこと:
+${known()}
+
+会話:
+${talkOf(fresh)}`,NOTE_SCHEMA(on?["theme","tech"]:["tech"]));
+    const n=addNotes(d.items,on,"会議");
+    if(id===cur){ grewTo=end; saveSession(); if(n) $("studyMsg").textContent=`いまの会話から、3人で${n}個学びました。`; }
+  }catch(e){ console.error(e); note("会話から学べなかった"); }
+  finally{ growing=false; }
+}
+let themeSeen=null;
+async function themeCheck(){
+  const e=[...log].reverse().find(x=>x.who==="me"); if(!e||e===themeSeen||!apiKey) return; themeSeen=e;
+  if(!/テーマ/.test(tidy(e.text))) return; const id=cur;
+  try{
+    const d=await ask(`次の会話で、総合プロデューサーの吉田さんが曲のテーマをはっきり決めたかどうかを見てください。決めたときだけ decided を true にし、theme に20字以内でテーマを書きます。質問や相談、案の段階では false にします。\n${talkOf(log.slice(-8))}`,{type:"OBJECT",properties:{decided:{type:"BOOLEAN"},theme:{type:"STRING"}},required:["decided","theme"]});
+    const v=String(d.theme||"").trim(); if(id!==cur||!d.decided||!v||v===theme) return;
+    $("theme").value=v; learnTheme();
+  }catch(x){ console.error(x); }
+}
+function drawNotes(){
+  const box=$("notes"); box.textContent="";
+  for(const m of members()){
+    const s=document.createElement("section"), b=document.createElement("b"); s.style.setProperty("--c",m.color); s.dataset.id=m.id; b.textContent=m.name+"さん"; s.append(b);
+    for(const [name,list] of [[theme?"テーマ「"+theme+"」":"",themeNotes(m.id)],["総論（どの曲でも使う腕前）",techNotes(m.id)]]){
+      if(!list.length) continue; const h=document.createElement("h3"), ul=document.createElement("ul"); h.textContent=name;
+      for(const x of [...list].reverse()){ const li=document.createElement("li"), t=document.createElement("span"), c=document.createElement("button"); t.textContent=x.t; c.textContent="消す"; c.addEventListener("click",()=>{ list.splice(list.indexOf(x),1); store.set("study",study); drawMembers(); drawNotes(); }); li.append(t,c); ul.append(li); }
+      s.append(h,ul);
+    }
+    if(!levelOf(m.id)){ const p=document.createElement("p"); p.className="note"; p.textContent="まだありません。"; s.append(p); }
+    box.append(s);
+  }
+}
+$("study").addEventListener("click",learnTheme);
+$("theme").addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.isComposing){ e.preventDefault(); learnTheme(); } });
+$("theme").addEventListener("change",()=>setTheme($("theme").value.trim().slice(0,60)));
+function startHw(task,min){
+  if(hw&&!hw.done) return;
+  min=Math.min(60,Math.max(1,min||5)); hw={task:(task||"いまのテーマと、ここまでの会話をもとに、次の会議で出す案を考える").slice(0,200),from:Date.now(),until:Date.now()+min*60000,rounds:Math.min(10,Math.max(2,Math.round(min/2))),round:0,ideas:{},done:false};
+  hwNext=0; saveSession(); drawHw(); hwStep();
+}
+async function hwStep(){
+  if(!hw||hw.done||hwBusy||growing||!apiKey) return;
+  const h=hw, id=cur; hwBusy=growing=true;
+  try{
+    if(theme){
+      const on=theme, d=await ask(`音楽チームの3人が、次の会議までの宿題のために、曲のテーマをそれぞれの専門から勉強します。新しく学ぶことを、1人に3つずつ書いてください。\nテーマ: ${on}\n宿題: ${h.task}\n- kijima は作詞、yokota は編曲、an は宣伝の観点。もう学んだこととは違う角度から選ぶ。kind は theme にする。\n${NOTE_RULES}\n\nもう学んだこと:\n${known()}`,NOTE_SCHEMA(["theme"]));
+      if(hw!==h||h.done) return; addNotes(d.items,on,"宿題");
+    }
+    const old=members().map(m=>h.ideas[m.id]?m.name+": "+h.ideas[m.id].idea:"").filter(Boolean).join("\n");
+    const d=await ask(`音楽チームの3人が、総合プロデューサーの吉田さんから宿題をもらい、次の会議で発表する案を考えています。3人それぞれの案を書いてください。
+宿題: ${h.task}
+${theme?"曲のテーマ: "+theme+"\n":""}${kotoRules()}
+${members().map(m=>`${m.name}（id: ${m.id}、${m.role}）\n${m.skill||""}\n${noteText(m.id)}`).join("\n")}
+いまの内容:
+${memoText()}
+
+ここまでの会話:
+${talkOf(log.slice(-40)).slice(-6000)}
+
+${old?`前の回の案:\n${old}\n\n前の回の案を、それぞれの教科書の「見直しの質問」と、ほかの2人の専門の目で厳しく見直す。弱いところを直すか、もっと良い案があれば取り替える。3人の案が一つの曲としてかみ合うようにする。`:"それぞれ切り口の違う案を心の中で3つ考え、ありきたりなものを捨て、いちばん良い一つを書く。"}
+- idea: 発表する案。300字以内の話し言葉。実際の言葉、楽器、場面まで具体的に書く。
+- fixed: 今回どこを直したか、または何を大事にしたかを40字以内で。
+- 吉田さんが決めたこと、断ったことに反する案は出さない。聞いていない事実や数字を作らない。`,{type:"OBJECT",properties:{ideas:{type:"ARRAY",items:{type:"OBJECT",properties:{member:{type:"STRING",enum:members().map(m=>m.id)},idea:{type:"STRING"},fixed:{type:"STRING"}},required:["member","idea","fixed"]}}},required:["ideas"]});
+    if(hw!==h||h.done) return;
+    for(const x of d.ideas||[]) if(member(x.member)&&String(x.idea||"").trim()) h.ideas[x.member]={idea:String(x.idea).trim().slice(0,600),fixed:String(x.fixed||"").trim().slice(0,80)};
+    h.round++; h.fail=0;
+  }catch(e){ console.error(e); h.fail=(h.fail||0)+1; note("宿題の途中で失敗"); }
+  finally{
+    hwBusy=growing=false;
+    if(hw===h&&!h.done){ if(h.fail>3){ hwEnd(); } else{ hwNext=Date.now()+Math.max(h.fail?20000:5000,(h.until-Date.now())/Math.max(1,h.rounds-h.round)-15000); saveSession(); drawHw(); } }
+  }
+}
+function hwEnd(){
+  if(!hw||hw.done) return; hw.done=true; hw.at=Date.now(); hwTold=null; saveSession(); autosave(); drawHw(); drawMembers();
+  const n=Object.keys(hw.ideas).length; if(n){ chime(); document.title="● 宿題ができました"; setTimeout(()=>{ document.title=TITLE; },60000); if(!activeId||paused) status("宿題ができました。「発表を聞く」を押してください。","ok"); }
+}
+const TITLE=document.title;
+function chime(){ try{ const c=new AudioContext(), t=c.currentTime; [659,880].forEach((f,i)=>{ const o=c.createOscillator(), g=c.createGain(); o.frequency.value=f; g.gain.setValueAtTime(.0001,t+i*.25); g.gain.exponentialRampToValueAtTime(.15,t+i*.25+.03); g.gain.exponentialRampToValueAtTime(.0001,t+i*.25+.6); o.connect(g).connect(c.destination); o.start(t+i*.25); o.stop(t+i*.25+.7); }); setTimeout(()=>c.close(),1500); }catch{} }
+setInterval(()=>{
+  if(!hw||hw.done) return; const now=Date.now();
+  if(now>=hw.until&&!hwBusy&&(hw.round||now>hw.until+60000)){ hwEnd(); return; }
+  if(!hwBusy&&now>=hwNext&&(hw.round<hw.rounds)) hwStep();
+  hwLine();
+},1000);
+function hwLine(){
+  const left=Math.max(0,hw.until-Date.now()), m=Math.floor(left/60000), sec=Math.floor(left/1000)%60;
+  $("hwText").textContent=hw.done?(Object.keys(hw.ideas).length?"宿題ができました（見直し "+Math.max(0,hw.round-1)+"回）":"宿題の案を作れませんでした。もう一度出してください。"):`3人が考えています（あと${m}分${sec}秒・案 ${hw.round}回目まで完了）`;
+}
+function drawHw(){
+  $("hw").hidden=!hw; $("hwGo").disabled=!!hw&&!hw.done; if(!hw) return; hwLine();
+  const any=Object.keys(hw.ideas).length; $("hwShow").disabled=!any; $("hwShow").textContent=hw.done?"発表を聞く":"いま発表してもらう"; $("hwStop").textContent=hw.done?"閉じる":"やめる";
+  const box=$("hwIdeas"); box.textContent=""; if(!hw.done) return; // 発表まで中身は見せない
+  for(const m of members()){ const x=hw.ideas[m.id]; if(!x) continue; const q=document.createElement("p"), b=document.createElement("b"); q.style.setProperty("--c",m.color); b.textContent=m.name+"さん: "; q.append(b,x.idea); box.append(q); }
+}
+const hwPrompt = id => `（進行メモ）吉田さんから出ていた宿題「${hw.task}」の発表の順番が来ました。考えてきた次の案を、自分の言葉で、4〜6文で発表してください。読み上げの棒読みにしない。\n案: ${hw.ideas[id].idea}\nいちばん工夫したところ: ${hw.ideas[id].fixed}`;
+function hwPresent(){
+  if(!hw||needKey()) return; if(!hw.done) hwEnd();
+  const ids=["kijima","yokota","an"].filter(id=>hw.ideas[id]); if(!ids.length) return;
+  dropPause(); chain=0; retries=0; tries=0; present=ids.slice(1); connect(ids[0],hwPrompt(ids[0]));
+}
+$("hwShow").addEventListener("click",hwPresent);
+$("hwStop").addEventListener("click",()=>{ hw=null; hwTold=null; saveSession(); drawHw(); });
+$("hwGo").addEventListener("click",()=>{ if(needKey()) return; if(!log.length&&!theme&&!$("topic").value.trim()){ $("studyMsg").textContent="先にテーマを決めるか、少し会話してください。"; return; } startHw("",+$("hwMin").value); });
+let hwSeen=null;
+async function hwCheck(){
+  const e=[...log].reverse().find(x=>x.who==="me"); if(!e||e===hwSeen||!apiKey||(hw&&!hw.done)) return; hwSeen=e;
+  if(!/考えと|考えて(お|くれ|き)|練っと|練ってお|宿題|時間.{0,6}(やる|あげる|渡す|とる|取る)/.test(tidy(e.text))) return; const id=cur;
+  try{
+    const d=await ask(`次の会話の最後で、総合プロデューサーの吉田さんが、メンバーに時間を与えて「あとで発表できるように考えておいて」と宿題を出したかどうかを見てください。その場ですぐ答えを求めているときや、ただの相談のときは homework を false にします。出したときは、task に何を考えるのかを60字以内で、minutes に時間の指定（分。なければ0）を書きます。\n${talkOf(log.slice(-10))}`,{type:"OBJECT",properties:{homework:{type:"BOOLEAN"},task:{type:"STRING"},minutes:{type:"INTEGER"}},required:["homework","task","minutes"]});
+    if(id!==cur||!d.homework) return;
+    startHw(String(d.task||"").trim(),d.minutes||+$("hwMin").value); hwTold=e; settle();
+  }catch(x){ console.error(x); }
+}
+const KOTO_SEED="";
+let koto=store.get("koto",null);
+if(!koto){ koto={words:{},done:{}}; for(const x of KOTO_SEED.split(" ").filter(Boolean)){ const [w,y]=x.split(":"); koto.words[w]={y,m:0}; } }
+let kotoWin=null, kotoTimer=0, kotoBusy=false, kotoShow="all", kotoFind="", kotoTell=0;
+const kotoList = m => Object.keys(koto.words).filter(w=>koto.words[w].m===m).sort((a,b)=>kotoCmp(a,b));
+const kotoCmp = (a,b) => (koto.words[a].y||"んん"+a).localeCompare(koto.words[b].y||"んん"+b,"ja")||a.localeCompare(b,"ja");
+const kana = t => String(t||"").normalize("NFKC").trim().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+const yomiOf = t => /^[ぁ-ゖー]+$/.test(kana(t))?kana(t):"";
+const ROWS=[["あ","ぁ-おゔ"],["か","か-ごゕゖ"],["さ","さ-ぞ"],["た","た-ど"],["な","な-の"],["は","は-ぽ"],["ま","ま-も"],["や","ゃ-よ"],["ら","ら-ろ"],["わ","ゎ-ん"]].map(([n,r])=>[n,new RegExp("^["+r+"]")]);
+const rowOf = w => { const x=ROWS.find(r=>r[1].test(koto.words[w].y||"")); return x?x[0]:"他"; };
+function kotoRules(){
+  const n=kotoList(-1), y=kotoList(1); if(!n.length&&!y.length) return "";
+  return "言葉の指定（吉田さんが「コトノハ」で決めた。新しく書く歌詞と曲名で必ず守る）:\n"+(n.length?`- 使わない言葉: ${n.join("、")}。活用した形も使わず、別の言い方にする。\n`:"")+(y.length?`- 強調する言葉: ${y.join("、")}。優先して使い、サビなど目立つところに置く。合わないところに無理に入れない。\n`:"")+"- すでに書いてある行は、変える理由がなければこの指定だけで書き換えない。\n";
+}
+function hasWord(t,w){
+  if(w.length>1&&/[一-龠々][ぁ-ん]$/.test(w)){ const st=w.slice(0,-1).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); return new RegExp((st.length===1?"(?<![一-龠々])":"")+st+"(?=[ぁ-ん])").test(t); }
+  if(/^[一-龠々]$/.test(w)) return new RegExp("(?<![一-龠々])"+w+"(?![一-龠々])").test(t);
+  return t.includes(w);
+}
+const songSkill = () => `\n作詞の教科書（毎回同じ技に頼らない）:\n${member("kijima").skill}\n\n編曲の教科書（プロンプトを書くとき）:\n${member("yokota").skill}\n${theme?"\nこの曲のテーマ: "+theme+"\n":""}${noteText("kijima")}${noteText("yokota")}`;
+async function askSong(prompt,schema){
+  const old=new Set([...linesOf(song.lyrics),song.title.trim()]);
+  const bad=d=>{ const t=[...linesOf(String(d.lyrics||"")),String(d.title||"").trim()].filter(x=>!old.has(x)).join("\n"); return kotoList(-1).filter(w=>hasWord(t,w)); };
+  prompt+="\n"+songSkill();
+  let d=await ask(prompt,schema);
+  const wrote=linesOf(String(d.lyrics||"")).filter(x=>!old.has(x)).length;
+  if($("deep").checked&&wrote>=4){
+    $("busyText").textContent="書き換えをしています（見直し中）";
+    try{
+      const x=await ask(prompt+`\n\n次は、いま書いた案です。厳しい編集者として見直し、弱いところだけを直して、全部を出し直してください。\n${REVIEW_SONG}\n- 吉田さんが頼んだこと、認めた言葉、手で書いた行は変えない。すでにあった行も、頼まれていなければ変えない。\n案:\n${JSON.stringify(d)}`,schema);
+      if(linesOf(String(x.lyrics||"")).length>=linesOf(d.lyrics).length*.6) d=x; // 途中で切れた返事は使わない
+    }catch(e){ console.error(e); note("見直しに失敗。最初の案を使う"); }
+  }
+  let b=bad(d);
+  if(b.length){ note("省く言葉で書き直し"); d=await ask(prompt+`\n\n前の案には、使わない言葉（${b.join("、")}）が入っていました。別の言い方に直して、全部を出し直してください。前の案:\n${JSON.stringify(d)}`,schema); b=bad(d); }
+  d.left=b; return d;
+}
+function kotoSave(){ if(!store.set("koto",koto)) kotoNote("保存できませんでした。ブラウザの保存場所がいっぱいです。",true); }
+function kotoChanged(){
+  kotoSave(); autosaveSoon(); clearTimeout(kotoTell);
+  kotoTell=setTimeout(()=>{ if(activeId){ goAway=true; settle(); } },4000);
+}
+const kq = id => kotoWin&&!kotoWin.closed?kotoWin.document.getElementById(id):null;
+function kotoNote(t,bad){ const e=kq("msg"); if(e){ e.textContent=t; e.className=bad?"bad":""; } }
+function kotoOpen(){
+  if(kotoWin&&!kotoWin.closed){ kotoWin.focus(); return; }
+  if(IOS||innerWidth<=700){ // 別のウインドウを開くと会話の画面が止まるので、上に重ねて出す
+    const box=document.createElement("div"), f=document.createElement("iframe"), x=document.createElement("button"); box.id="kotoBox"; f.title="コトノハ"; x.textContent="閉じる"; box.append(x,f); document.body.append(box);
+    const win=kotoWin={document:f.contentDocument,closed:false,focus(){},close(){ win.closed=true; box.remove(); }}; x.addEventListener("click",()=>win.close());
+  }
+  else kotoWin=window.open("","nanisunoKotonoha","popup=yes,width=820,height="+Math.min(900,screen.availHeight-80));
+  if(!kotoWin){ status("別のウインドウを開けませんでした。アドレス欄の右に出る表示から、ポップアップを許可してください。","bad"); return; }
+  const d=kotoWin.document; d.documentElement.lang="ja"; d.title="コトノハ";
+  d.head.innerHTML=`<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>コトノハ</title><style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#15171c;color:#f2f0ea;font:16px/1.6 "BIZ UDPGothic","Yu Gothic UI","Meiryo","Hiragino Sans",sans-serif}
+header{position:sticky;top:0;background:#15171c;border-bottom:1px solid #363b48;padding:12px 18px;z-index:1}
+h1{font-size:20px;margin:0}h2{font-size:17px;margin:0 0 6px;border-bottom:1px solid #363b48;color:#f3b84b}
+p{margin:4px 0;color:#b4b8c4;font-size:14px}.bad{color:#ff9d8f}
+.r{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+button,input{font:inherit;color:inherit;background:#2a2e39;border:1px solid #363b48;border-radius:8px;padding:5px 12px}button{cursor:pointer;touch-action:manipulation}
+@media(pointer:coarse){input{font-size:16px}header{position:static}}
+input{background:#12141a;min-width:0}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #f3b84b}
+button[aria-pressed=true],.main{background:#f3b84b;color:#1b1406;font-weight:700}
+nav a{color:#f2f0ea;text-decoration:none;padding:2px 9px;border:1px solid #363b48;border-radius:6px}
+main{padding:14px 18px 40px}section{margin-bottom:20px;scroll-margin-top:var(--h,230px)}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
+li{display:flex;align-items:center;gap:8px;border:2px solid transparent;border-radius:8px;padding:2px 4px;min-width:0;user-select:none}
+li .mk{width:36px;height:36px;padding:0;font-size:20px;line-height:1;flex:none}
+li .wd{background:none;border:0;padding:2px;text-align:left;flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.35}
+li small{display:block;color:#b4b8c4;font-size:12px}
+li.no .wd span{text-decoration:line-through;color:#8d92a0}li.no .mk{color:#ff9d8f}
+li.up{border-color:#f3b84b;background:#3a3020}li.up .wd span{color:#ffd37d;font-weight:700}li.up .mk{color:#f3b84b}
+li .rm{padding:2px 7px;font-size:12px;flex:none}
+</style>`;
+  d.body.innerHTML=`<header><h1>コトノハ</h1>
+<p>◯を押すと×（歌詞で省く）になり、もう一度押すと◯に戻ります。×は次に開いたときも×のまま残ります。言葉をダブルクリック（iPhoneでは2回続けて押す）すると◎（強調）になります。これからの歌詞づくりに反映します。</p>
+<form class="r" id="add"><input id="w" placeholder="足したい言葉" aria-label="足したい言葉" autocomplete="off" style="flex:2"><input id="y" placeholder="よみ（空でもよい）" aria-label="よみ" autocomplete="off" style="flex:1"><button class="main">足す</button></form>
+<div class="r"><button data-f="all">すべて</button><button data-f="up">◎ 強調</button><button data-f="no">× 省く</button><input id="q" type="search" placeholder="言葉を探す" aria-label="言葉を探す" style="flex:1 1 130px"><button id="more">会話から言葉を集める</button></div>
+<nav class="r" id="nav" style="gap:5px"></nav><p id="msg" role="status"></p></header><main id="list"></main>`;
+  kotoShow="all"; kotoFind="";
+  d.getElementById("add").addEventListener("submit",e=>{ e.preventDefault(); kotoAdd(kq("w").value,kq("y").value); });
+  d.getElementById("more").addEventListener("click",()=>kotoCollect(true));
+  d.getElementById("q").addEventListener("input",e=>{ kotoFind=e.target.value.trim(); kotoDraw(); });
+  for(const b of d.querySelectorAll("[data-f]")) b.addEventListener("click",()=>{ kotoShow=b.dataset.f; kotoDraw(); });
+  kotoDraw(); kotoCollect(false);
+}
+function kotoDraw(){
+  const box=kq("list"); if(!box) return; const d=kotoWin.document;
+  const all=Object.keys(koto.words), f=kana(kotoFind), want={all:null,up:1,no:-1}[kotoShow];
+  const list=all.filter(w=>(want===null||koto.words[w].m===want)&&(!kotoFind||w.includes(kotoFind)||(koto.words[w].y||"").includes(f))).sort(kotoCmp);
+  box.textContent=""; const nav=kq("nav"); nav.textContent="";
+  for(const name of [...ROWS.map(r=>r[0]),"他"]){
+    const mine=list.filter(w=>rowOf(w)===name); if(!mine.length) continue;
+    const s=d.createElement("section"), h=d.createElement("h2"), ul=d.createElement("ul"), a=d.createElement("a"); s.id="row-"+name; h.textContent=name==="他"?"読みが分からない言葉":name+"行";
+    a.href="#"; a.textContent=name; a.addEventListener("click",e=>{ e.preventDefault(); s.scrollIntoView(); }); nav.append(a);
+    for(const w of mine) ul.append(kotoItem(d,w)); s.append(h,ul); box.append(s);
+  }
+  if(!list.length){ const p=d.createElement("p"); p.textContent=all.length?"当てはまる言葉はありません。":"まだ言葉がありません。"; box.append(p); }
+  kotoCount(); d.documentElement.style.setProperty("--h",d.querySelector("header").offsetHeight+8+"px");
+}
+function kotoCount(){
+  const v=Object.values(koto.words), n=m=>v.filter(x=>x.m===m).length;
+  for(const b of kotoWin.document.querySelectorAll("[data-f]")){ const k=b.dataset.f; b.textContent={all:"すべて "+v.length,up:"◎ 強調 "+n(1),no:"× 省く "+n(-1)}[k]; b.setAttribute("aria-pressed",String(k===kotoShow)); }
+}
+function kotoItem(d,w){
+  const li=d.createElement("li"), mk=d.createElement("button"), wd=d.createElement("button"), t=d.createElement("span"), y=d.createElement("small"), x=()=>koto.words[w];
+  mk.className="mk"; wd.className="wd"; t.textContent=w; y.textContent=x().y&&x().y!==kana(w)?x().y:""; wd.append(t); if(y.textContent) wd.append(y);
+  let tapAt=0;
+  const show=()=>{ const m=x().m; li.className=m===1?"up":m===-1?"no":""; mk.textContent=m===1?"◎":m===-1?"×":"◯"; mk.setAttribute("aria-label",w+"（"+(m===1?"強調":m===-1?"省く":"使う")+"）"); wd.title="ダブルクリックで強調"; };
+  const set=m=>{ if(!koto.words[w]) return; x().m=m; show(); kotoCount(); kotoChanged(); };
+  mk.addEventListener("click",()=>set(x().m===-1?0:-1));
+  mk.addEventListener("dblclick",e=>e.stopPropagation());
+  if(matchMedia("(pointer:coarse)").matches) wd.addEventListener("click",()=>{ const n=Date.now(); if(n-tapAt<450){ tapAt=0; set(x().m===1?0:1); } else tapAt=n; });
+  else li.addEventListener("dblclick",()=>set(x().m===1?0:1));
+  wd.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); set(x().m===1?0:1); } });
+  li.append(mk,wd);
+  if(x().hand&&x().m!==-1){ const r=d.createElement("button"); r.className="rm"; r.textContent="消す"; r.setAttribute("aria-label",w+"を一覧から消す"); r.addEventListener("click",()=>{ delete koto.words[w]; kotoChanged(); kotoDraw(); }); li.append(r); }
+  show(); return li;
+}
+const YOMI_SCHEMA={type:"OBJECT",properties:{words:{type:"ARRAY",items:{type:"OBJECT",properties:{word:{type:"STRING"},yomi:{type:"STRING"}},required:["word","yomi"]}}},required:["words"]};
+async function kotoAdd(text,yomi){
+  const list=uniq(text.split(/[、,，\n]/).map(x=>x.trim().slice(0,40)).filter(Boolean)); if(!list.length) return;
+  const fresh=list.filter(w=>!koto.words[w]), dup=list.filter(w=>koto.words[w]);
+  for(const w of fresh) koto.words[w]={y:(list.length===1&&yomiOf(yomi))||yomiOf(w),m:0,hand:true};
+  kotoChanged(); kq("w").value=kq("y").value=""; kq("w").focus(); kotoDraw();
+  const no=fresh.filter(w=>!koto.words[w].y), said=(fresh.length?"「"+fresh.join("」「")+"」を足しました。":"")+(dup.length?"「"+dup.join("」「")+"」は、もう一覧にあります"+(dup.some(w=>koto.words[w].m===-1)?"（×の言葉は◯に戻すと使えます）":"")+"。":"");
+  kotoNote(said);
+  if(no.length&&apiKey) try{
+    const r=await ask("次の言葉の読みを、ひらがなで答えてください。wordはそのまま返してください。\n"+no.join("\n"),YOMI_SCHEMA);
+    for(const x of r.words||[]) if(no.includes(x.word)&&koto.words[x.word]) koto.words[x.word].y=yomiOf(x.yomi);
+    kotoSave(); kotoDraw();
+  }catch(e){ console.error(e); kotoNote(said+"読みを調べられなかったので、一覧の最後に入れました。"); }
+}
+function kotoSources(){
+  const out=[];
+  for(const x of index){
+    const now=x.id===cur, s=now?{log,song}:store.get("s."+x.id,null); if(!s) continue;
+    const l=s.log||[], end=now&&(curUser||curModel)?Math.max(0,l.length-2):l.length, did=koto.done[x.id]||{n:0,ly:[]}, ly=linesOf((s.song||{}).lyrics||"");
+    const lines=[...ly.filter(t=>!did.ly.includes(t)),...l.slice(Math.min(did.n,end),end).map(e=>unsay(tidy(e.text))).filter(t=>t.length>2)];
+    const mark={n:end,ly}; if(!lines.length) continue;
+    let part=[], size=0; const parts=[]; for(const t of lines){ if(size+t.length>3000&&part.length){ parts.push(part.join("\n")); part=[]; size=0; } part.push(t); size+=t.length; } parts.push(part.join("\n"));
+    parts.forEach((t,i)=>out.push({text:t,id:x.id,mark:i===parts.length-1?mark:null}));
+  }
+  return out;
+}
+const KOTO_FORM=`- word は文章に出てきた漢字かなのまま、動詞と形容詞は言い切りの形（例:「響いて」は「響く」）にする。文章にない言葉は足さない。
+- yomi は、その読みをひらがなで書く。`;
+function kotoMissed(text){
+  if(!window.Intl||!Intl.Segmenter) return [];
+  const known=Object.keys(koto.words), stems=known.map(w=>/[^ぁ-ん][ぁ-ん]$/.test(w)?w.slice(0,-1):w);
+  return uniq([...new Intl.Segmenter("ja",{granularity:"word"}).segment(text)].filter(x=>x.isWordLike&&/[一-龠々ァ-ヶ]/.test(x.segment)).map(x=>x.segment))
+    .filter(t=>!known.some((w,i)=>w.includes(t)||t.startsWith(stems[i]))).slice(0,150);
+}
+const appears = (t,w) => t.includes(w)||(w.length>1&&/[ぁ-ん]$/.test(w)&&t.includes(w.slice(0,-1)));
+function kotoSoon(){ setTimeout(()=>kotoCollect(false),6000); }
+async function kotoCollect(asked){
+  if(kotoBusy||!kq("list")) return;
+  if(!apiKey){ kotoNote("会話から言葉を集めるには、会議室の画面でAPIキーを入れてください。"); return; }
+  const src=kotoSources(); if(!src.length){ if(asked) kotoNote("新しい言葉はありませんでした。"); return; }
+  kotoBusy=true; kq("more").disabled=true; let n=0;
+  try{
+    for(let i=0;i<src.length;i++){
+      if(!kq("list")) break;
+      kotoNote(`会話と歌詞から言葉を集めています（${i+1}／${src.length}）…`);
+      const text=src[i].text, take=r=>{ for(const x of r.words||[]){ const w=String(x.word||"").trim(); if(!w||w.length>20||koto.words[w]||!appears(text,w)) continue; koto.words[w]={y:yomiOf(x.yomi)||yomiOf(w),m:0}; n++; } };
+      take(await ask(`次の文章に出てくる言葉を、選ばずに全部書き出してください。一覧に漏れがないことがいちばん大事です。
+- 名詞、動詞、形容詞、副詞、人や物の名前、印象に残る短い言い回しを、話題に関係なくすべて入れる。
+- 入れないのは、助詞、助動詞、「えー」「あの」のような言いよどみだけ。
+${KOTO_FORM}
+
+文章:
+${text}`,YOMI_SCHEMA));
+      const rest=kotoMissed(text); // AIが落とした言葉を、機械で区切った言葉と照らして拾い直す
+      if(rest.length) take(await ask(`次の文章から、一覧に漏れた言葉です。それぞれについて書き出してください。言葉の途中で切れているものは、文章を見て正しい言葉に直してください。
+${KOTO_FORM}
+
+漏れた言葉: ${rest.join("、")}
+
+文章:
+${text}`,YOMI_SCHEMA));
+      if(src[i].mark) koto.done[src[i].id]=src[i].mark;
+      kotoSave(); if(kq("list")) kotoRedraw();
+    }
+    kotoNote(n?`新しい言葉を${n}個足しました。`:"新しい言葉はありませんでした。");
+  }catch(e){ console.error(e); kotoNote("途中で集められなくなりました。少し待って「会話から言葉を集める」を押すと、続きから集めます。",true); }
+  finally{ kotoBusy=false; if(kq("more")) kq("more").disabled=false; }
+}
+function kotoRedraw(){ const e=kotoWin.document.scrollingElement, y=e.scrollTop; kotoDraw(); e.scrollTop=y; }
+$("openKoto").addEventListener("click",kotoOpen);
+addEventListener("pagehide",()=>{ copyNow(); if(kotoWin&&!kotoWin.closed) kotoWin.close(); });
+function songSoon(ms=2500){
+  if(!$("songAuto").checked||!apiKey) return;
+  clearTimeout(syncTimer); syncTimer=setTimeout(songSync,Math.max(ms,lastSync+9000-Date.now()));
+}
+async function songSync(){
+  if(syncing||!$("songAuto").checked) { if(syncing) songSoon(3000); return; }
+  if(Date.now()-lastType<6000){ songSoon(4000); return; } // 手で入力している間は待つ
+  const upto=Math.min(song.upto,log.length), fresh=log.slice(Math.max(upto,log.length-60)), end=log.length, id=cur;
+  if(!fresh.some(e=>e.who==="me"&&tidy(e.text).length>3)) return;
+  const before={title:song.title,style:song.style,lyrics:song.lyrics};
+  syncing=true; lastSync=Date.now(); songNote(""); songBusy(true);
+  try{
+    const d=await askSong(`あなたは音楽チームの書記兼作詞の仕上げ役です。会話に合わせて、画面に出ている「歌詞とプロンプト」を最新にしてください。
+決まり:
+- 「新しい会話」で吉田さんが頼んだこと、認めたことだけを反映する。頼まれた変更は、メンバーが具体的な言葉を言っていなくても、実際の歌詞やプロンプトの言葉にして書き込む。
+- メンバーだけの思いつきや、吉田さんが断った案は入れない。
+- 変更に関係ない行は、一字も変えずそのまま返す。変更がなければ、いまの内容をそのまま返す。
+- まだ何もない項目は、会話で方向が見えていれば書き始める。曲の話が出ていなければ空のままにする。
+- 声の聞き取りの誤字は文脈から直す。
+${SONG_FORM}
+- いまのプロンプトが日本語でなければ、日本語に直す。
+${handList()}${kotoRules()}
+いまの内容:
+${memoText()}
+
+議題のメモ: ${$("topic").value.trim().slice(0,3000)}
+
+これまでの会話（参考。すでに反映ずみ）:
+${talkOf(log.slice(Math.max(0,end-fresh.length-12),end-fresh.length))}
+
+新しい会話:
+${talkOf(fresh)}`,SONG_SCHEMA);
+    if(id!==cur) return;
+    if(Object.keys(FIELD).some(k=>song[k]!==before[k])){ songNote(""); songSoon(4000); return; } // 待つ間に手で直された。最新の内容でやり直す
+    song.upto=end; takeResult(d); if(log.length>end) songSoon();
+  }catch(e){ console.error(e); if(id===cur) songNote("会話の内容を反映できませんでした。次に話したときに、もう一度反映します。",true); }
+  finally{ syncing=false; songBusy(false); }
+}
+async function draftSong(){
+  if(syncing||needKey()) return;
+  if(!log.length&&!$("topic").value.trim()){ songNote("まだ会話がありません。自分で書くこともできます。"); return; }
+  syncing=true; $("songDraft").disabled=true; const id=cur, end=log.length, before={title:song.title,style:song.style,lyrics:song.lyrics}; songNote(""); songBusy(true);
+  try{
+    const d=await askSong(`次は、音楽チームの打ち合わせの記録です。ここで決まった内容をもとに、曲名、プロンプト、歌詞を最後まで仕上げてください。
+- 総合プロデューサーの吉田さんの希望と決定を最優先する。決定が変わったときは、新しいほうに合わせる。
+- 記録に出た歌詞の言葉やタイトル案を生かす。長さの希望があれば守る。
+${SONG_FORM}
+${handList()}${kotoRules()}
+${markdown(false).slice(-24000)}`,SONG_SCHEMA);
+    if(id!==cur) return;
+    if(Object.keys(FIELD).some(k=>song[k]!==before[k])){ songNote("作っている間に手で直されたので、入れるのをやめました。もう一度押すと、最新の内容から作ります。"); return; }
+    song.upto=end; song.no={}; takeResult(d);
+  }catch(e){ console.error(e); if(id===cur) songNote(e instanceof Stop?e.message:"作り直せませんでした。もう一度押してください。",true); }
+  finally{ syncing=false; songBusy(false); $("songDraft").disabled=false; }
+}
+$("songDraft").addEventListener("click",draftSong);
+async function songToJapanese(){
+  const en=song.style.trim(), id=cur; if(!apiKey||!en||isJa(en)) return;
+  try{
+    const d=await ask(`次の曲調の英語タグを、意味を変えずに日本語にしてください。「ジャンル: …」「楽器: …」「テンポ: …」「歌声: …」「雰囲気: …」のように1行に1項目ずつ書いてください。\n${en}`,{type:"OBJECT",properties:{style:{type:"STRING"}},required:["style"]});
+    const t=String(d.style||"").trim(); if(id!==cur||song.style.trim()!==en||!isJa(t)) return;
+    put("style",t); song.en=en; song.enFor=t; songDone();
+  }catch(e){ console.error(e); }
+}
+if(store.get("review",0)<1){ store.set("deep",true); store.set("review",1); }
+$("deep").checked=store.get("deep",true); $("deep").addEventListener("change",()=>{ store.set("deep",$("deep").checked); noThink=0; store.del("noThink"); mindSeen=0; $("mindMsg").textContent=$("deep").checked?"話す前にGoogleのAIが実際に考えた内容の要約です。話している人の分だけ届きます。":$("mindMsg").textContent; if(activeId){ goAway=true; settle(); } });
+$("songAuto").checked=store.get("songAuto",true); $("songAuto").addEventListener("change",()=>{ store.set("songAuto",$("songAuto").checked); songNote($("songAuto").checked?"":"自動の書き換えを止めました。"); songSoon(); });
+$("sunoSend").addEventListener("click",async()=>{
+  if(!song.lyrics.trim()){ songNote("歌詞がまだありません。",true); return; }
+  if(song.style.trim()&&isJa(song.style)&&song.enFor!==song.style){ // Sunoには英語のタグで渡す
+    const st=song.style; $("sunoSend").disabled=true; songNote("プロンプトをSuno用に整えています…");
+    try{ const d=await ask(`次の曲調の説明を、Sunoに渡す英語の短いタグにしてください。カンマ区切り、500字以内。アーティスト名は入れず、音の特徴に言い換えてください。\n${st}`,{type:"OBJECT",properties:{style_en:{type:"STRING"}},required:["style_en"]});
+      song.en=String(d.style_en||"").trim(); song.enFor=st; saveSession(); }
+    catch(e){ console.error(e); song.en=st; song.enFor=st; }
+    finally{ $("sunoSend").disabled=false; }
+    if(song.style!==st) return;
+    if(navigator.userActivation&&!navigator.userActivation.isActive){ songNote("用意ができました。もう一度「Sunoへ送る」を押してください。"); return; }
+  }
+  const style=song.enFor===song.style?song.en:song.style;
+  try{ await navigator.clipboard.writeText(JSON.stringify({nanisuno:1,title:song.title.trim(),style:style.trim().slice(0,1000),lyrics:song.lyrics.trim().slice(0,5000)})); }
+  catch{ songNote("コピーできませんでした。もう一度押してください。",true); return; }
+  window.open(SUNO_PAGE,"_blank","noopener");
+  songNote("生成ページを開きました。"+(IOS?"そこで貼り付けると":"そこで Ctrl+V を押すと")+"曲名と歌詞が入ります。");
+});
+$("saveKey").addEventListener("click",()=>{ const k=$("key").value.trim(); if(!k) return; apiKey=k; models=null; useToken=false;
+  if($("remember").checked) store.set("key",k); else store.del("key");
+  $("key").value=""; $("keyPanel").hidden=true; songToJapanese(); status("キーを受け取りました。話したい人を押してください。","ok"); });
+$("forget").addEventListener("click",()=>{ hangup(); apiKey=""; models=null; store.del("key"); $("setPanel").hidden=true; $("keyPanel").hidden=false; status("APIキーを消しました。"); });
+
+$("diag").addEventListener("click",async()=>{
+  const t=["動作の記録 "+VERSION,navigator.userAgent,"モデル: "+($("model").value||"自動")+" / "+(models||[]).join(", "),"音声出力: "+(player?player.ctx.state:"未使用"),members().map(m=>m.id+"="+m.voice).join(" "),...events].join("\n");
+  try{ await navigator.clipboard.writeText(t); $("diag").textContent="コピーしました"; setTimeout(()=>$("diag").textContent="動作の記録をコピー",2500); }catch{ status("コピーできませんでした。","bad"); } });
+function applyTo(id,greet){
+  if(!id||id!==activeId) return;
+  dropPause(); present=[];
+  chain=0; retries=0; tries=0;
+  connect(id,greet?"（進行メモ）声の設定が変わりました。新しい声で、一言だけ短くあいさつしてください。":"");
+}
+function drawWords(){
+  const box=$("words"); box.textContent="";
+  const v=$("wordVoice"), keep=v.value||"kijima"; v.textContent=""; for(const m of members()) v.add(new Option(m.name+"さん",m.id)); v.value=keep;
+  words.forEach((w,i)=>{
+    const d=document.createElement("div"); d.className="row"; d.style.margin="10px 0 0";
+    const changed=()=>{ stopPreview(); store.set("words",words); drawLog(); applyTo(activeId,false); };
+    const inp=(k,l)=>{ const e=document.createElement("input"); e.type="text"; e.id="w"+i+"-"+k; e.value=w[k]; e.placeholder=l; e.setAttribute("aria-label",l); e.style.cssText="flex:1 1 90px;width:auto;min-width:0";
+      e.addEventListener("change",()=>{ w[k]=e.value.trim(); if(k==="yomi"&&+w.pitch>morae(w.yomi).length) w.pitch="auto"; fill(); changed(); }); return e; };
+    const s=document.createElement("select"); s.id="w"+i+"-pitch"; s.setAttribute("aria-label","高低"); s.style.cssText="flex:2 1 190px;width:auto";
+    const fill=()=>{ const m=morae(w.yomi); s.textContent=""; s.add(new Option("おまかせ","auto")); s.add(new Option("平ら（標準語）","flat")); s.add(new Option("ずっと高く平ら（関西風）","high"));
+      for(let n=1;n<m.length;n++) s.add(new Option("「"+(n===1?m[0]:m.slice(1,n).join(""))+"」が高い",String(n))); s.value=w.pitch; };
+    fill(); s.addEventListener("change",()=>{ w.pitch=s.value; changed(); });
+    const b=document.createElement("button"); b.id="pv-w"+i; b.className="main"; b.textContent="試聴"; b.addEventListener("click",()=>preview("w"+i));
+    const x=document.createElement("button"); x.textContent="消す"; x.addEventListener("click",()=>{ words.splice(i,1); changed(); drawWords(); });
+    const n=document.createElement("p"); n.className="note"; n.id="pvn-w"+i; n.setAttribute("role","status"); n.style.flexBasis="100%";
+    d.append(inp("word","言葉"),inp("yomi","読みがな"),s,b,x,n); box.append(d);
+  });
+}
+$("findVoices").addEventListener("click",async()=>{
+  if(needKey()) return; const b=$("findVoices"); b.disabled=true; $("voiceMsg").textContent="探しています…";
+  try{
+    const found=[]; let page="";
+    do{ const j=await api("voices?language_code=ja-JP&page_size=1000"+(page?"&page_token="+encodeURIComponent(page):""));
+      for(const v of j.voices||[]){ const x={...(v.prompted||{}),...v}, id=x.id||x.display_name; if(!id||Object.values(VOICES).flat().includes(id)) continue;
+        found.push({id,sex:/^f/i.test(x.gender||"")?"女性":/^m/i.test(x.gender||"")?"男性":"",info:[x.persona,x.description].filter(Boolean).join(" / ").slice(0,70)}); }
+      page=j.next_page_token||j.nextPageToken||"";
+    }while(page&&found.length<2000);
+    if(found.length){ jaVoices=found; store.set("jaVoices",jaVoices); drawEdits(); }
+    $("voiceMsg").textContent=found.length?found.length+"の声を足しました。各メンバーの「声」で選んで、試聴してください。":"日本語向けの声は見つかりませんでした。";
+  }catch(e){ console.error(e); $("voiceMsg").textContent=e instanceof Stop?e.message:"声の一覧を取れませんでした。"; }
+  finally{ b.disabled=false; }
+});
+$("addWord").addEventListener("click",()=>{ stopPreview(); words.push({word:"",yomi:"",pitch:"auto"}); drawWords(); $("w"+(words.length-1)+"-word").focus(); });
+function drawEdits(){
+  drawWords();
+  const box=$("edits"); box.textContent="";
+  for(const m of members()){
+    const d=document.createElement("div"); d.className="edit";
+    const h=document.createElement("h2"); h.textContent=m.name+"さん"; d.append(h);
+    const field=(label,el,key)=>{ const l=document.createElement("label"); l.className="f"; l.textContent=label; el.id="e-"+m.id+"-"+key; l.htmlFor=el.id; el.value=m[key];
+      el.addEventListener("change",()=>{ const v=el.value.trim(); if(!v){ el.value=member(m.id)[key]; return; }
+        overrides[m.id]={...(overrides[m.id]||{}),[key]:v}; store.set("members",overrides); drawMembers(); drawLog(); applyTo(m.id,key==="voice"); }); d.append(l,el); };
+    const i=t=>{ const e=document.createElement("input"); e.type=t; return e; };
+    const hl=document.createElement("p"); hl.className="note"; hl.textContent="話し方の指定（会話中に「喋り方直してください」と言って伝えた内容も、ここに増えます）"; 
+    const hb=document.createElement("div");
+    const drawHabits=()=>{ hb.textContent="";
+      const put=()=>{ habits[m.id]=habits[m.id].filter(x=>x.trim()); store.set("habits",habits); drawHabits(); };
+      (habits[m.id]||[]).forEach((x,i)=>{ const w=document.createElement("div"); w.className="row"; w.style.cssText="flex-wrap:nowrap;margin-bottom:8px";
+        const t=document.createElement("textarea"); t.value=x; t.id="h-"+m.id+"-"+i; t.style.minHeight="52px"; t.rows=2; t.setAttribute("aria-label","話し方の指定 "+(i+1));
+        t.addEventListener("change",()=>{ habits[m.id]=habits[m.id].map((y,k)=>k===i?t.value.trim():y); put(); });
+        const c=document.createElement("button"); c.textContent="消す"; c.style.whiteSpace="nowrap"; c.addEventListener("click",()=>{ habits[m.id]=habits[m.id].filter((_,k)=>k!==i); put(); });
+        w.append(t,c); hb.append(w); });
+      const a=document.createElement("button"); a.textContent="指定を足す"; a.id="ha-"+m.id; a.addEventListener("click",()=>{ habits[m.id]=[...(habits[m.id]||[]),""]; drawHabits(); $("h-"+m.id+"-"+(habits[m.id].length-1)).focus(); }); hb.append(a);
+    };
+    const s=document.createElement("select"); for(const [g,vs] of Object.entries(VOICES)){ const o=document.createElement("optgroup"); o.label=g+"の声"; for(const v of vs) o.append(new Option(v+"（"+g+"）",v)); s.append(o); }
+    for(const g of ["女性","男性",""]){ const vs=jaVoices.filter(x=>x.sex===g); if(!vs.length) continue; const o=document.createElement("optgroup"); o.label="日本語向け"+(g?"・"+g:"");
+      for(const v of vs) o.append(new Option(v.id+(v.info?" "+v.info:""),v.id)); s.append(o); }
+    if(![...s.options].some(o=>o.value===m.voice)) s.add(new Option(m.voice,m.voice));
+    field("声",s,"voice");
+    const w=document.createElement("div"); w.className="row"; w.style.flexWrap="nowrap"; s.replaceWith(w);
+    const b=document.createElement("button"); b.id="pv-"+m.id; b.textContent="試聴"; b.className="main"; b.style.whiteSpace="nowrap";
+    b.addEventListener("click",()=>preview(m.id)); s.addEventListener("change",()=>{ if(pv&&pv.id===m.id) stopPreview(); });
+    const n=document.createElement("p"); n.className="note"; n.id="pvn-"+m.id; n.setAttribute("role","status"); w.append(s,b); d.append(n);
+    field("名前（「さん」は付けない）",i("text"),"name"); field("役割",i("text"),"role");
+    field("人物・話し方",document.createElement("textarea"),"profile");
+    { const t=document.createElement("textarea"); t.rows=10; field("専門の教科書（この人が案を考えるときに使う知識と技。書き足せます）",t,"skill"); }
+    d.append(hl,hb); drawHabits();
+    const gone=((store.get("habits.before",{})||{})[m.id]||[]).filter(x=>DIALECT.test(x));
+    if(gone.length){ const t=document.createElement("details"), h=document.createElement("summary"), u=document.createElement("ul"); t.className="note"; h.textContent="標準語にしたときに外した、方言の指定"; for(const x of gone){ const l=document.createElement("li"); l.textContent=x; u.append(l); } t.append(h,u); d.append(t); } box.append(d);
+  }
+}
+$("openSet").addEventListener("click",()=>{ stopPreview(); $("setPanel").hidden=!$("setPanel").hidden; drawEdits(); });
+$("closeSet").addEventListener("click",()=>{ stopPreview(); $("setPanel").hidden=true; });
+$("resetSet").addEventListener("click",()=>{ stopPreview(); overrides={}; store.del("members"); drawEdits(); drawMembers(); drawLog(); applyTo(activeId,true); });
+$("half").checked=store.get("half",false); $("half").addEventListener("change",()=>store.set("half",$("half").checked));
+$("model").addEventListener("change",()=>store.set("model",$("model").value));
+$("nightIn").addEventListener("click",()=>$("nightFile").click());
+$("nightFile").addEventListener("change",async e=>{
+  const files=[...e.target.files]; e.target.value=""; if(!files.length) return; let n=0, had=0, bad=0; nightNew=0;
+  for(const f of files){
+    try{ const m=(await f.text()).match(/^\s*nightNotes\("(\d{4}-\d\d-\d\d)",\s*(\[[\s\S]*\])\s*\);?\s*$/), items=JSON.parse(m[2]); if(nights.has(m[1])) had++; else{ nightNotes(m[1],items); n++; } }catch{ bad++; }
+  }
+  $("studyMsg").textContent=[n?`${n}日分を読み込み、3人が総論を${nightNew}個学びました。`:"",had?`${had}日分は、もう入っています。`:"",bad?`${bad}個は、総論のファイルではないようです。`:""].join("");
+});
+for(const b of document.querySelectorAll("#tabs button")) b.addEventListener("click",()=>{ document.body.dataset.tab=b.dataset.t; for(const x of document.querySelectorAll("#tabs button")) x.setAttribute("aria-pressed",String(x===b)); scrollTo(0,0); fitSong(); });
+$("openSet").addEventListener("click",()=>scrollTo(0,0));
+let wake=null, wakeBusy=false, hidAt=0;
+async function wakeSync(){
+  if(!navigator.wakeLock||wakeBusy) return; const want=!!activeId&&!paused&&!document.hidden; wakeBusy=true;
+  try{ if(want&&!wake){ const w=wake=await navigator.wakeLock.request("screen"); w.addEventListener("release",()=>{ if(wake===w) wake=null; }); } else if(!want&&wake){ const w=wake; wake=null; await w.release(); } }catch{ wake=null; } finally{ wakeBusy=false; }
+}
+setInterval(wakeSync,2000);
+async function comeBack(){
+  if(!activeId||paused) return; const id=activeId, away=Date.now()-hidAt; note("画面に戻った "+Math.round(away/1000)+"秒");
+  if(player&&player.ctx.state!=="running") player.ctx.resume().catch(()=>{});
+  if(mic&&(mic.stream.getTracks().some(t=>t.readyState==="ended")||mic.ctx.state!=="running")){ stopMic(); try{ await startMic(); buttons(); }catch{ status("マイクが止まりました。話したい人をもう一度押してください。","bad"); } }
+  if(activeId===id&&away>15000&&ready) rejoin(); // 長く離れたあとは、切れたことが伝わっていない場合がある
+}
+document.addEventListener("visibilitychange",()=>{ if(document.hidden){ hidAt=Date.now(); copyNow(); } else if(IOS) comeBack(); });
+document.addEventListener("pointerdown",()=>{ if(IOS&&activeId&&!paused){ if(player&&player.ctx.state!=="running") player.ctx.resume().catch(()=>{}); if(mic&&mic.ctx.state!=="running") mic.ctx.resume().catch(()=>{}); } },true);
+const MOVE_SET=["members","habits","words","jaVoices","model","half","deep","songAuto","selfStudy"];
+function moveData(){
+  saveSession(); const g=k=>store.get(k,null), d={nanisuno:"move",at:Date.now(),set:{},index,sessions:{},study,koto};
+  for(const k of MOVE_SET) d.set[k]=g(k); for(const x of index) d.sessions[x.id]=g("s."+x.id); return d;
+}
+$("moveOut").addEventListener("click",async()=>{ const d=new Date(), how=await giveFile("会議室の引っ越し_"+d.toLocaleDateString("sv-SE")+".json",JSON.stringify(moveData()),"application/json"); if(how) $("moveMsg").textContent=how==="share"?"書き出しました。":"「ダウンロード」に書き出しました。"; });
+$("moveIn").addEventListener("click",()=>$("moveFile").click());
+$("moveFile").addEventListener("change",async e=>{
+  const f=e.target.files[0]; e.target.value=""; if(!f) return; let d=null; try{ d=JSON.parse(await f.text()); }catch{}
+  if(!d||d.nanisuno!=="move"||!Array.isArray(d.index)){ $("moveMsg").textContent="会議室から書き出したファイルではないようです。"; return; }
+  hangup(); saveSession(); let n=0, okay=true;
+  for(const x of d.index){ const mine=index.find(y=>y.id===x.id), s=d.sessions[x.id]; if(!s||!/^[a-z0-9]+$/i.test(x.id)||(mine&&(mine.end>x.end||mine.count>=x.count))) continue;
+    if(!store.set("s."+x.id,s)){ okay=false; break; } index=[...index.filter(y=>y.id!==x.id),x].sort((a,b)=>b.start-a.start); n++; }
+  if(!store.set("index",index)) okay=false;
+  let k=0; const join=(a,b)=>{ for(const id in b||{}){ if(!member(id)||!Array.isArray(b[id])) continue; const l=a[id]=a[id]||[]; for(const x of b[id]) if(x&&x.t&&!l.some(y=>y.t===x.t)){ l.push(x); k++; } } };
+  const st=d.study||{}; join(study.tech,st.tech); for(const t in st.themes||{}) join(study.themes[t]=study.themes[t]||{},st.themes[t]);
+  study.nights=[...new Set([...(study.nights||[]),...(st.nights||[])])]; if(!store.set("study",study)) okay=false;
+  if(d.koto&&d.koto.words){ for(const w in d.koto.words){ const v=d.koto.words[w]; if(!koto.words[w]||v.m) koto.words[w]=v; } if(!store.set("koto",koto)) okay=false; }
+  const before={}; for(const x of MOVE_SET) before[x]=store.get(x,null); store.set("before.move",before);
+  for(const x of MOVE_SET) if(d.set&&d.set[x]!=null) store.set(x,d.set[x]);
+  if(!okay){ $("moveMsg").textContent="保存場所がいっぱいで、全部は読み込めませんでした。"; return; }
+  $("moveMsg").textContent=`会話${n}件と、学んだこと${k}個を足しました。開き直します…`; await copyNow(); setTimeout(()=>location.reload(),1200);
+});
+$("topic").addEventListener("input",()=>{ saveSession(); autosaveSoon(); });
+$("keyPanel").hidden=!!apiKey; $("ver").textContent=VERSION;
+drawMembers(); startSessions(); buttons(); if(noThink) $("mindMsg").textContent="声を優先して、考えの要約を止めています。試すときは、下のチェックを入れ直してください。"; fitSong();
+</script>
+</body>
+</html>
