@@ -100,6 +100,7 @@ a{color:var(--accent)}
 .edit{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
 @media(max-width:600px){.members{gap:6px}#logs thead{display:none}#logs tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}#logs td{display:block;border:0;padding:2px 0}.m .av{width:52px;height:52px;font-size:21px}.m b{font-size:16px}.m small{font-size:13px}}
 #tabs{display:none}
+#sunoBox{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}#sunoBox h2{margin:0;flex:1}#sunoBox h3{margin:22px 0 8px;font-size:17px}#sunoBox button,#sunoBox a{display:block;width:100%;min-height:50px;margin:8px 0;padding:11px 14px;border-radius:10px;border:1px solid var(--line);font:inherit;text-align:center;text-decoration:none;color:var(--ink);background:var(--panel)}#sunoBox .main{background:var(--accent);border-color:var(--accent);color:#231a05;font-weight:700}#sunoBox .row button{width:auto;margin:0}#sunoBox p{margin:6px 0}
 #kotoBox{position:fixed;inset:0;z-index:20;background:#15171c;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}#kotoBox iframe{flex:1;border:0;width:100%}#kotoBox button{margin:8px 12px;align-self:flex-end}
 @media(max-width:700px){
 main{padding:calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(86px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
@@ -324,7 +325,7 @@ const DEFAULT_WORDS = [
   {word:"吉田",yomi:"よしだ",pitch:"flat"},
   {word:"米子",yomi:"よなご",pitch:"auto"}
 ];
-const VERSION = "第16版";
+const VERSION = "第17版";
 const sexOf = v => Object.keys(VOICES).find(g=>VOICES[g].includes(v))||(jaVoices.find(x=>x.id===v)||{}).sex||"";
 const HOST = "generativelanguage.googleapis.com";
 const SUNO_PAGE = "https://claude.ai/artifact/TD286PWdiZRQQW2VcxscRt"; // Sunoとつながっている生成ページ
@@ -1565,6 +1566,27 @@ async function songToJapanese(){
 if(store.get("review",0)<1){ store.set("deep",true); store.set("review",1); }
 $("deep").checked=store.get("deep",true); $("deep").addEventListener("change",()=>{ store.set("deep",$("deep").checked); noThink=0; store.del("noThink"); mindSeen=0; $("mindMsg").textContent=$("deep").checked?"話す前にGoogleのAIが実際に考えた内容の要約です。話している人の分だけ届きます。":$("mindMsg").textContent; if(activeId){ goAway=true; settle(); } });
 $("songAuto").checked=store.get("songAuto",true); $("songAuto").addEventListener("change",()=>{ store.set("songAuto",$("songAuto").checked); songNote($("songAuto").checked?"":"自動の書き換えを止めました。"); songSoon(); });
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }catch{}
+  const a=document.createElement("textarea"); a.value=t; a.readOnly=true; a.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px"; document.body.append(a); a.select(); a.setSelectionRange(0,t.length);
+  let ok=false; try{ ok=document.execCommand("copy"); }catch{} a.remove(); return ok;
+}
+const sunoPack = style => JSON.stringify({nanisuno:1,title:song.title.trim(),style:style.trim().slice(0,1000),lyrics:song.lyrics.trim().slice(0,5000)});
+function sunoSheet(style){
+  document.getElementById("sunoBox")?.remove();
+  const box=document.createElement("div"); box.id="sunoBox"; box.setAttribute("role","dialog"); box.setAttribute("aria-label","Sunoへ送る");
+  box.innerHTML=`<div class="row"><h2>Sunoへ送る</h2><button data-x>閉じる</button></div>
+<h3>まとめて送る</h3><button class="main" data-c="all">1. 全部まとめてコピー</button><a target="_blank" rel="noopener" href="${SUNO_PAGE}">2. 生成ページを開く</a>
+<p class="note">3. 開いたページの黄色い枠を長押しして「ペースト」を選ぶと、曲名、プロンプト、歌詞が入ります。</p>
+<h3>Sunoに直接貼る</h3><p class="note">Sunoの「Custom」の画面で使います。一つコピーするごとに、Sunoの同じ欄に貼ってください。</p>
+<button data-c="style">プロンプトをコピー（Styles）</button><button data-c="lyrics">歌詞をコピー（Lyrics）</button><button data-c="title">曲名をコピー（Title）</button><a target="_blank" rel="noopener" href="https://suno.com/create">Sunoを開く</a>
+`;
+  const text={all:sunoPack(style),style:style.trim(),lyrics:song.lyrics.trim(),title:song.title.trim()};
+  for(const b of box.querySelectorAll("[data-c]")){ const name=b.textContent; if(!text[b.dataset.c]) b.disabled=true;
+    b.addEventListener("click",async()=>{ const ok=await copyText(text[b.dataset.c]);
+      for(const o of box.querySelectorAll("[data-c]")) if(o.dataset.n) o.textContent=o.dataset.n; b.dataset.n=name; b.textContent=ok?"✓ コピーしました":"コピーできませんでした。もう一度押してください"; }); }
+  box.querySelector("[data-x]").addEventListener("click",()=>box.remove()); document.body.append(box);
+}
 $("sunoSend").addEventListener("click",async()=>{
   if(!song.lyrics.trim()){ songNote("歌詞がまだありません。",true); return; }
   if(song.style.trim()&&isJa(song.style)&&song.enFor!==song.style){ // Sunoには英語のタグで渡す
@@ -1574,13 +1596,14 @@ $("sunoSend").addEventListener("click",async()=>{
     catch(e){ console.error(e); song.en=st; song.enFor=st; }
     finally{ $("sunoSend").disabled=false; }
     if(song.style!==st) return;
-    if(navigator.userActivation&&!navigator.userActivation.isActive){ songNote("用意ができました。もう一度「Sunoへ送る」を押してください。"); return; }
+    songNote(""); if(!IOS&&innerWidth>700&&navigator.userActivation&&!navigator.userActivation.isActive){ songNote("用意ができました。もう一度「Sunoへ送る」を押してください。"); return; }
   }
   const style=song.enFor===song.style?song.en:song.style;
-  try{ await navigator.clipboard.writeText(JSON.stringify({nanisuno:1,title:song.title.trim(),style:style.trim().slice(0,1000),lyrics:song.lyrics.trim().slice(0,5000)})); }
+  if(IOS||innerWidth<=700){ sunoSheet(style); return; }
+  try{ await navigator.clipboard.writeText(sunoPack(style)); }
   catch{ songNote("コピーできませんでした。もう一度押してください。",true); return; }
   window.open(SUNO_PAGE,"_blank","noopener");
-  songNote("生成ページを開きました。"+(IOS?"そこで貼り付けると":"そこで Ctrl+V を押すと")+"曲名と歌詞が入ります。");
+  songNote("生成ページを開きました。そこで Ctrl+V を押すと曲名と歌詞が入ります。");
 });
 $("saveKey").addEventListener("click",()=>{ const k=$("key").value.trim(); if(!k) return; apiKey=k; models=null; useToken=false;
   if($("remember").checked) store.set("key",k); else store.del("key");
